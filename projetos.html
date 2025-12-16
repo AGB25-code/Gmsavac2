@@ -40,6 +40,28 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--tech-blue);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+
         .project-card {
             position: relative;
             overflow: hidden;
@@ -83,6 +105,44 @@
         .filter-btn.active {
             background-color: var(--tech-blue);
             color: white;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
         }
     </style>
 
@@ -159,7 +219,17 @@
             services: 'Serviços',
             products: 'Produtos',
             projects: 'Projetos',
-            cta: 'Peça já o seu orçamento'
+            cta: 'Peça já o seu orçamento',
+            pageTitle: 'Portfólio de Projetos',
+            pageSubtitle: 'Mais de 500 obras concluídas com excelência em climatização industrial, comercial e residencial.',
+            statProjects: 'Projetos Concluídos',
+            statYears: 'Anos de Experiência',
+            statSatisfied: 'Clientes Satisfeitos',
+            statSupport: 'Suporte Técnico',
+            filterAll: 'Todos',
+            filterHotels: 'Hotelaria',
+            filterResidential: 'Moradias',
+            filterIndustrial: 'Indústria'
         },
         en: {
             home: 'Home',
@@ -167,7 +237,17 @@
             services: 'Services',
             products: 'Products',
             projects: 'Projects',
-            cta: 'Request a Quote'
+            cta: 'Request a Quote',
+            pageTitle: 'Project Portfolio',
+            pageSubtitle: 'Over 500 completed projects with excellence in industrial, commercial and residential air conditioning.',
+            statProjects: 'Completed Projects',
+            statYears: 'Years of Experience',
+            statSatisfied: 'Satisfied Clients',
+            statSupport: 'Technical Support',
+            filterAll: 'All',
+            filterHotels: 'Hotels',
+            filterResidential: 'Residential',
+            filterIndustrial: 'Industrial'
         }
     }
 }"
@@ -196,7 +276,7 @@
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors" x-text="translations[currentLang].cta"></a>
                 </div>
 
                 <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
@@ -218,7 +298,7 @@
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
                 </div>
             </div>
         </nav>
@@ -229,14 +309,13 @@
         <div class="container mx-auto px-6">
             <!-- Breadcrumbs -->
             <div class="flex items-center gap-2 text-sm mb-6 text-gray-400">
-                <a href="index.html" class="hover:text-tech-blue transition-colors">Home</a>
+                <a href="index.html" class="hover:text-tech-blue transition-colors" x-text="translations[currentLang].home"></a>
                 <i class="fas fa-chevron-right text-xs"></i>
-                <span class="text-white">Projetos</span>
+                <span class="text-white" x-text="translations[currentLang].projects"></span>
             </div>
 
-            <h1 class="font-display font-800 text-5xl md:text-6xl mb-6">Portfólio de Projetos</h1>
-            <p class="text-xl text-gray-300 max-w-3xl">
-                Mais de 500 obras concluídas com excelência em climatização industrial, comercial e residencial.
+            <h1 class="font-display font-800 text-5xl md:text-6xl mb-6" x-text="translations[currentLang].pageTitle"></h1>
+            <p class="text-xl text-gray-300 max-w-3xl" x-text="translations[currentLang].pageSubtitle">
             </p>
         </div>
     </section>
@@ -261,21 +340,21 @@
                     <div class="font-display font-800 text-5xl text-tech-blue mb-2">
                         <span x-text="stat1"></span><span>+</span>
                     </div>
-                    <div class="text-engineering-grey">Projetos Concluídos</div>
+                    <div class="text-engineering-grey" x-text="translations[currentLang].statProjects"></div>
                 </div>
                 <div class="text-center">
                     <div class="font-display font-800 text-5xl text-tech-blue mb-2" x-text="stat2"></div>
-                    <div class="text-engineering-grey">Anos de Experiência</div>
+                    <div class="text-engineering-grey" x-text="translations[currentLang].statYears"></div>
                 </div>
                 <div class="text-center">
                     <div class="font-display font-800 text-5xl text-tech-blue mb-2">
                         <span x-text="stat3"></span><span>%</span>
                     </div>
-                    <div class="text-engineering-grey">Clientes Satisfeitos</div>
+                    <div class="text-engineering-grey" x-text="translations[currentLang].statSatisfied"></div>
                 </div>
                 <div class="text-center">
                     <div class="font-display font-800 text-5xl text-tech-blue mb-2">24/7</div>
-                    <div class="text-engineering-grey">Suporte Técnico</div>
+                    <div class="text-engineering-grey" x-text="translations[currentLang].statSupport"></div>
                 </div>
             </div>
         </div>
@@ -290,25 +369,25 @@
                         :class="activeFilter === 'todos' ? 'active' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
                         class="filter-btn px-6 py-3 rounded-lg font-semibold transition-all">
                     <i class="fas fa-th mr-2"></i>
-                    Todos
+                    <span x-text="translations[currentLang].filterAll"></span>
                 </button>
                 <button @click="activeFilter = 'hotelaria'"
                         :class="activeFilter === 'hotelaria' ? 'active' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
                         class="filter-btn px-6 py-3 rounded-lg font-semibold transition-all">
                     <i class="fas fa-hotel mr-2"></i>
-                    Hotelaria
+                    <span x-text="translations[currentLang].filterHotels"></span>
                 </button>
                 <button @click="activeFilter = 'moradias'"
                         :class="activeFilter === 'moradias' ? 'active' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
                         class="filter-btn px-6 py-3 rounded-lg font-semibold transition-all">
                     <i class="fas fa-home mr-2"></i>
-                    Moradias
+                    <span x-text="translations[currentLang].filterResidential"></span>
                 </button>
                 <button @click="activeFilter = 'industria'"
                         :class="activeFilter === 'industria' ? 'active' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
                         class="filter-btn px-6 py-3 rounded-lg font-semibold transition-all">
                     <i class="fas fa-industry mr-2"></i>
-                    Indústria
+                    <span x-text="translations[currentLang].filterIndustrial"></span>
                 </button>
             </div>
 
@@ -523,6 +602,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/351YOUR_PHONE_NUMBER?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20serviços%20AVAC." target="_blank" class="whatsapp-float" title="Fale connosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
 </body>
 </html>

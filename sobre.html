@@ -40,6 +40,28 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--tech-blue);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+
         .timeline-line {
             position: absolute;
             left: 50%;
@@ -80,6 +102,44 @@
         .team-card:hover {
             transform: translateY(-8px);
         }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
     </style>
 
     <script>
@@ -112,7 +172,12 @@
             services: 'Serviços',
             products: 'Produtos',
             projects: 'Projetos',
-            cta: 'Peça já o seu orçamento'
+            cta: 'Peça já o seu orçamento',
+            pageTitle: 'Sobre a GMSAVAC',
+            pageSubtitle: 'Engenharia AVAC de excelência, construindo conforto térmico com precisão e inovação desde 2005.',
+            historyTitle: 'A Nossa História',
+            partnersTitle: 'Parceiros e Certificações',
+            partnersSubtitle: 'Trabalhamos com as Melhores Marcas'
         },
         en: {
             home: 'Home',
@@ -120,7 +185,12 @@
             services: 'Services',
             products: 'Products',
             projects: 'Projects',
-            cta: 'Request a Quote'
+            cta: 'Request a Quote',
+            pageTitle: 'About GMSAVAC',
+            pageSubtitle: 'Excellence HVAC engineering, building thermal comfort with precision and innovation since 2005.',
+            historyTitle: 'Our History',
+            partnersTitle: 'Partners and Certifications',
+            partnersSubtitle: 'We Work with the Best Brands'
         }
     }
 }"
@@ -149,7 +219,7 @@
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors" x-text="translations[currentLang].cta"></a>
                 </div>
 
                 <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
@@ -171,7 +241,7 @@
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
                 </div>
             </div>
         </nav>
@@ -182,14 +252,13 @@
         <div class="container mx-auto px-6">
             <!-- Breadcrumbs -->
             <div class="flex items-center gap-2 text-sm mb-6 text-gray-400">
-                <a href="index.html" class="hover:text-tech-blue transition-colors">Home</a>
+                <a href="index.html" class="hover:text-tech-blue transition-colors" x-text="translations[currentLang].home"></a>
                 <i class="fas fa-chevron-right text-xs"></i>
-                <span class="text-white">Gmsavac</span>
+                <span class="text-white" x-text="translations[currentLang].about"></span>
             </div>
 
-            <h1 class="font-display font-800 text-5xl md:text-6xl mb-6">Sobre a GMSAVAC</h1>
-            <p class="text-xl text-gray-300 max-w-3xl">
-                Engenharia AVAC de excelência, construindo conforto térmico com precisão e inovação desde 2005.
+            <h1 class="font-display font-800 text-5xl md:text-6xl mb-6" x-text="translations[currentLang].pageTitle"></h1>
+            <p class="text-xl text-gray-300 max-w-3xl" x-text="translations[currentLang].pageSubtitle">
             </p>
         </div>
     </section>
@@ -197,8 +266,7 @@
     <!-- Company Timeline -->
     <section class="py-24 bg-white">
         <div class="container mx-auto px-6">
-            <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-20">
-                A Nossa História
+            <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-20" x-text="translations[currentLang].historyTitle">
             </h2>
 
             <div class="max-w-5xl mx-auto relative">
@@ -289,14 +357,12 @@
     <!-- Partners & Certifications -->
     <section class="py-24 bg-ice-white">
         <div class="container mx-auto px-6">
-            <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-20">
-                Parceiros e Certificações
+            <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-20" x-text="translations[currentLang].partnersTitle">
             </h2>
 
             <!-- Partners -->
             <div class="mb-16">
-                <h3 class="font-display font-700 text-2xl text-center text-engineering-grey mb-10">
-                    Trabalhamos com as Melhores Marcas
+                <h3 class="font-display font-700 text-2xl text-center text-engineering-grey mb-10" x-text="translations[currentLang].partnersSubtitle">
                 </h3>
                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
                     <div class="partner-logo bg-white p-6 rounded-xl shadow-md flex items-center justify-center h-32">
@@ -501,6 +567,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/351YOUR_PHONE_NUMBER?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20serviços%20AVAC." target="_blank" class="whatsapp-float" title="Fale connosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
 </body>
 </html>

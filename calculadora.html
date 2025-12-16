@@ -40,6 +40,28 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--tech-blue);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+
         .glass-panel {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
@@ -90,6 +112,44 @@
             border-radius: 50%;
             border: none;
         }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
     </style>
 
     <script>
@@ -127,7 +187,42 @@
             services: 'Serviços',
             products: 'Produtos',
             projects: 'Projetos',
-            cta: 'Peça já o seu orçamento'
+            cta: 'Peça já o seu orçamento',
+            breadcrumbProducts: 'Produtos',
+            breadcrumbCalculator: 'Calculadora',
+            pageTitle: 'Calculadora de Carga Térmica',
+            pageSubtitle: 'Determine a capacidade ideal do sistema AVAC para o seu espaço com precisão profissional.',
+            backToProducts: 'Voltar aos Produtos',
+            roomArea: 'Área da Sala (m²)',
+            numberOfPeople: 'Número de Pessoas',
+            solarExposure: 'Exposição Solar',
+            solarLow: 'Baixa (Norte/Sombra)',
+            solarMedium: 'Média (Leste/Oeste)',
+            solarHigh: 'Alta (Sul/Direto)',
+            requiredCapacity: 'Capacidade Necessária',
+            recommendation: 'Recomendação',
+            tipTitle: 'Dica',
+            tipText: 'Para espaços com muitos equipamentos eletrônicos, considere adicionar 10-15% à capacidade calculada.',
+            precisionTitle: 'Precisão',
+            precisionText: 'Este cálculo fornece uma estimativa inicial. Para projetos complexos, recomendamos uma análise técnica detalhada.',
+            efficiencyTitle: 'Eficiência',
+            efficiencyText: 'Sistemas dimensionados corretamente consomem menos energia e proporcionam maior conforto térmico.',
+            requestQuote: 'Pedir Orçamento Personalizado',
+            footerAbout: 'Soluções de engenharia AVAC de excelência para projetos industriais, comerciais e residenciais.',
+            footerQuickLinks: 'Links Rápidos',
+            footerAboutUs: 'Sobre Nós',
+            footerContacts: 'Contactos',
+            footerFaq: 'Perguntas Frequentes',
+            footerServices: 'Serviços',
+            footerInstallation: 'Instalação',
+            footerMaintenance: 'Manutenção',
+            footerConsulting: 'Consultoria',
+            footerCertifications: 'Certificações',
+            footerNewsletter: 'Newsletter',
+            footerEmailPlaceholder: 'Seu email',
+            footerPrivacy: 'Política de Privacidade',
+            footerTerms: 'Termos de Serviço',
+            footerCopyright: '© 2025 GMSAVAC. Todos os direitos reservados.'
         },
         en: {
             home: 'Home',
@@ -135,7 +230,42 @@
             services: 'Services',
             products: 'Products',
             projects: 'Projects',
-            cta: 'Request a Quote'
+            cta: 'Request a Quote',
+            breadcrumbProducts: 'Products',
+            breadcrumbCalculator: 'Calculator',
+            pageTitle: 'Thermal Load Calculator',
+            pageSubtitle: 'Determine the ideal HVAC system capacity for your space with professional precision.',
+            backToProducts: 'Back to Products',
+            roomArea: 'Room Area (m²)',
+            numberOfPeople: 'Number of People',
+            solarExposure: 'Solar Exposure',
+            solarLow: 'Low (North/Shade)',
+            solarMedium: 'Medium (East/West)',
+            solarHigh: 'High (South/Direct)',
+            requiredCapacity: 'Required Capacity',
+            recommendation: 'Recommendation',
+            tipTitle: 'Tip',
+            tipText: 'For spaces with many electronic equipment, consider adding 10-15% to the calculated capacity.',
+            precisionTitle: 'Precision',
+            precisionText: 'This calculation provides an initial estimate. For complex projects, we recommend a detailed technical analysis.',
+            efficiencyTitle: 'Efficiency',
+            efficiencyText: 'Properly sized systems consume less energy and provide greater thermal comfort.',
+            requestQuote: 'Request Custom Quote',
+            footerAbout: 'Excellence HVAC engineering solutions for industrial, commercial and residential projects.',
+            footerQuickLinks: 'Quick Links',
+            footerAboutUs: 'About Us',
+            footerContacts: 'Contacts',
+            footerFaq: 'FAQ',
+            footerServices: 'Services',
+            footerInstallation: 'Installation',
+            footerMaintenance: 'Maintenance',
+            footerConsulting: 'Consulting',
+            footerCertifications: 'Certifications',
+            footerNewsletter: 'Newsletter',
+            footerEmailPlaceholder: 'Your email',
+            footerPrivacy: 'Privacy Policy',
+            footerTerms: 'Terms of Service',
+            footerCopyright: '© 2025 GMSAVAC. All rights reserved.'
         }
     },
     calculateBTU() {
@@ -183,7 +313,7 @@ x-init="calculateBTU()">
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors" x-text="translations[currentLang].cta"></a>
                 </div>
 
                 <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
@@ -205,7 +335,7 @@ x-init="calculateBTU()">
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
                 </div>
             </div>
         </nav>
@@ -216,23 +346,22 @@ x-init="calculateBTU()">
         <div class="container mx-auto px-6">
             <!-- Breadcrumbs -->
             <div class="flex items-center gap-2 text-sm mb-6 text-gray-400">
-                <a href="index.html" class="hover:text-tech-blue transition-colors">Home</a>
+                <a href="index.html" class="hover:text-tech-blue transition-colors" x-text="translations[currentLang].home"></a>
                 <i class="fas fa-chevron-right text-xs"></i>
-                <a href="produtos.html" class="hover:text-tech-blue transition-colors">Produtos</a>
+                <a href="produtos.html" class="hover:text-tech-blue transition-colors" x-text="translations[currentLang].breadcrumbProducts"></a>
                 <i class="fas fa-chevron-right text-xs"></i>
-                <span class="text-white">Calculadora</span>
+                <span class="text-white" x-text="translations[currentLang].breadcrumbCalculator"></span>
             </div>
 
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
-                    <h1 class="font-display font-800 text-5xl md:text-6xl mb-4">Calculadora de Carga Térmica</h1>
-                    <p class="text-xl text-gray-300 max-w-3xl">
-                        Determine a capacidade ideal do sistema AVAC para o seu espaço com precisão profissional.
+                    <h1 class="font-display font-800 text-5xl md:text-6xl mb-4" x-text="translations[currentLang].pageTitle"></h1>
+                    <p class="text-xl text-gray-300 max-w-3xl" x-text="translations[currentLang].pageSubtitle">
                     </p>
                 </div>
                 <a href="produtos.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3 rounded-lg font-semibold transition-all">
                     <i class="fas fa-arrow-left"></i>
-                    Voltar aos Produtos
+                    <span x-text="translations[currentLang].backToProducts"></span>
                 </a>
             </div>
         </div>
@@ -249,7 +378,7 @@ x-init="calculateBTU()">
                         <div>
                             <label class="block text-white font-semibold mb-3">
                                 <i class="fas fa-ruler-combined text-tech-blue mr-2"></i>
-                                Área da Sala (m²)
+                                <span x-text="translations[currentLang].roomArea"></span>
                             </label>
                             <input type="range" min="10" max="200" step="5" x-model="area" @input="calculateBTU()"
                                    class="w-full mb-3">
@@ -264,7 +393,7 @@ x-init="calculateBTU()">
                         <div>
                             <label class="block text-white font-semibold mb-3">
                                 <i class="fas fa-users text-tech-blue mr-2"></i>
-                                Número de Pessoas
+                                <span x-text="translations[currentLang].numberOfPeople"></span>
                             </label>
                             <input type="range" min="1" max="20" step="1" x-model="pessoas" @input="calculateBTU()"
                                    class="w-full mb-3">
@@ -279,13 +408,13 @@ x-init="calculateBTU()">
                         <div>
                             <label class="block text-white font-semibold mb-3">
                                 <i class="fas fa-sun text-tech-blue mr-2"></i>
-                                Exposição Solar
+                                <span x-text="translations[currentLang].solarExposure"></span>
                             </label>
                             <select x-model="solar" @change="calculateBTU()"
                                     class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-tech-blue">
-                                <option value="0" class="text-gray-800">Baixa (Norte/Sombra)</option>
-                                <option value="1" class="text-gray-800">Média (Leste/Oeste)</option>
-                                <option value="2" class="text-gray-800">Alta (Sul/Direto)</option>
+                                <option value="0" class="text-gray-800" x-text="translations[currentLang].solarLow"></option>
+                                <option value="1" class="text-gray-800" x-text="translations[currentLang].solarMedium"></option>
+                                <option value="2" class="text-gray-800" x-text="translations[currentLang].solarHigh"></option>
                             </select>
                         </div>
                     </div>
@@ -293,13 +422,13 @@ x-init="calculateBTU()">
                     <!-- Result Display -->
                     <div class="bg-gradient-to-r from-gray-900 to-black rounded-xl p-8 text-center border border-tech-blue/30 shadow-2xl">
                         <div class="mb-4">
-                            <span class="text-gray-400 text-sm uppercase tracking-wider">Capacidade Necessária</span>
+                            <span class="text-gray-400 text-sm uppercase tracking-wider" x-text="translations[currentLang].requiredCapacity"></span>
                         </div>
                         <div class="digital-display mb-2" x-text="btuResult.toLocaleString() + ' BTU/h'">
                         </div>
                         <div class="h-px bg-gradient-to-r from-transparent via-tech-blue to-transparent my-6"></div>
                         <div class="mb-2">
-                            <span class="text-gray-400 text-sm uppercase tracking-wider">Recomendação</span>
+                            <span class="text-gray-400 text-sm uppercase tracking-wider" x-text="translations[currentLang].recommendation"></span>
                         </div>
                         <div class="text-white text-2xl font-bold" x-text="recommendation">
                         </div>
@@ -312,10 +441,9 @@ x-init="calculateBTU()">
                                 <div class="w-12 h-12 bg-tech-blue/20 rounded-lg flex items-center justify-center">
                                     <i class="fas fa-lightbulb text-tech-blue text-xl"></i>
                                 </div>
-                                <h3 class="text-white font-semibold">Dica</h3>
+                                <h3 class="text-white font-semibold" x-text="translations[currentLang].tipTitle"></h3>
                             </div>
-                            <p class="text-gray-300 text-sm">
-                                Para espaços com muitos equipamentos eletrônicos, considere adicionar 10-15% à capacidade calculada.
+                            <p class="text-gray-300 text-sm" x-text="translations[currentLang].tipText">
                             </p>
                         </div>
 
@@ -324,10 +452,9 @@ x-init="calculateBTU()">
                                 <div class="w-12 h-12 bg-tech-blue/20 rounded-lg flex items-center justify-center">
                                     <i class="fas fa-chart-line text-tech-blue text-xl"></i>
                                 </div>
-                                <h3 class="text-white font-semibold">Precisão</h3>
+                                <h3 class="text-white font-semibold" x-text="translations[currentLang].precisionTitle"></h3>
                             </div>
-                            <p class="text-gray-300 text-sm">
-                                Este cálculo fornece uma estimativa inicial. Para projetos complexos, recomendamos uma análise técnica detalhada.
+                            <p class="text-gray-300 text-sm" x-text="translations[currentLang].precisionText">
                             </p>
                         </div>
 
@@ -336,10 +463,9 @@ x-init="calculateBTU()">
                                 <div class="w-12 h-12 bg-tech-blue/20 rounded-lg flex items-center justify-center">
                                     <i class="fas fa-leaf text-tech-blue text-xl"></i>
                                 </div>
-                                <h3 class="text-white font-semibold">Eficiência</h3>
+                                <h3 class="text-white font-semibold" x-text="translations[currentLang].efficiencyTitle"></h3>
                             </div>
-                            <p class="text-gray-300 text-sm">
-                                Sistemas dimensionados corretamente consomem menos energia e proporcionam maior conforto térmico.
+                            <p class="text-gray-300 text-sm" x-text="translations[currentLang].efficiencyText">
                             </p>
                         </div>
                     </div>
@@ -348,7 +474,7 @@ x-init="calculateBTU()">
                     <div class="text-center mt-12">
                         <a href="contactos.html" class="inline-block bg-tech-blue text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 transition-all transform hover:scale-105">
                             <i class="fas fa-paper-plane mr-2"></i>
-                            Pedir Orçamento Personalizado
+                            <span x-text="translations[currentLang].requestQuote"></span>
                         </a>
                     </div>
                 </div>
@@ -362,8 +488,7 @@ x-init="calculateBTU()">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
                 <div>
                     <img src="logo.png" alt="GMSAVAC" class="h-8 w-auto mb-6" style="filter: brightness(0) invert(1);">
-                    <p class="text-gray-400 mb-4 leading-relaxed">
-                        Soluções de engenharia AVAC de excelência para projetos industriais, comerciais e residenciais.
+                    <p class="text-gray-400 mb-4 leading-relaxed" x-text="translations[currentLang].footerAbout">
                     </p>
                     <div class="flex gap-4">
                         <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
@@ -379,35 +504,35 @@ x-init="calculateBTU()">
                 </div>
 
                 <div>
-                    <h4 class="font-display font-700 text-lg mb-6">Links Rápidos</h4>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerQuickLinks"></h4>
                     <ul class="space-y-3">
-                        <li><a href="index.html" class="text-gray-400 hover:text-tech-blue transition-colors">Início</a></li>
-                        <li><a href="sobre.html" class="text-gray-400 hover:text-tech-blue transition-colors">Sobre Nós</a></li>
-                        <li><a href="projetos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Projetos</a></li>
-                        <li><a href="contactos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Contactos</a></li>
-                        <li><a href="faq.html" class="text-gray-400 hover:text-tech-blue transition-colors">Perguntas Frequentes</a></li>
+                        <li><a href="index.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].home"></a></li>
+                        <li><a href="sobre.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerAboutUs"></a></li>
+                        <li><a href="projetos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].projects"></a></li>
+                        <li><a href="contactos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerContacts"></a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerFaq"></a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="font-display font-700 text-lg mb-6">Serviços</h4>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerServices"></h4>
                     <ul class="space-y-3">
-                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Instalação</a></li>
-                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Manutenção</a></li>
-                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Consultoria</a></li>
-                        <li><a href="produtos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Produtos</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerInstallation"></a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerMaintenance"></a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerConsulting"></a></li>
+                        <li><a href="produtos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].products"></a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="font-display font-700 text-lg mb-6">Certificações</h4>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerCertifications"></h4>
                     <div class="flex flex-wrap gap-4 mb-6">
                         <div class="bg-white/10 px-4 py-2 rounded text-sm">ISO 9001</div>
                         <div class="bg-white/10 px-4 py-2 rounded text-sm">ADENE</div>
                     </div>
-                    <h4 class="font-display font-700 text-lg mb-4">Newsletter</h4>
+                    <h4 class="font-display font-700 text-lg mb-4" x-text="translations[currentLang].footerNewsletter"></h4>
                     <form class="flex">
-                        <input type="email" placeholder="Seu email" class="flex-1 px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 focus:outline-none focus:border-tech-blue">
+                        <input type="email" :placeholder="translations[currentLang].footerEmailPlaceholder" class="flex-1 px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 focus:outline-none focus:border-tech-blue">
                         <button type="submit" class="bg-tech-blue px-6 py-2 rounded-r-lg hover:bg-blue-600 transition-colors">
                             <i class="fas fa-paper-plane"></i>
                         </button>
@@ -416,16 +541,20 @@ x-init="calculateBTU()">
             </div>
 
             <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-400 text-sm">
-                    &copy; 2025 GMSAVAC. Todos os direitos reservados.
+                <p class="text-gray-400 text-sm" x-text="translations[currentLang].footerCopyright">
                 </p>
                 <div class="flex gap-6 text-sm">
-                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Política de Privacidade</a>
-                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Termos de Serviço</a>
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerPrivacy"></a>
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerTerms"></a>
                 </div>
             </div>
         </div>
     </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/351YOUR_PHONE_NUMBER?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20serviços%20AVAC." target="_blank" class="whatsapp-float" title="Fale connosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
 </body>
 </html>

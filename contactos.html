@@ -40,6 +40,28 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--tech-blue);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+
         .modern-input {
             position: relative;
         }
@@ -88,6 +110,44 @@
         .contact-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
         }
     </style>
 
@@ -285,7 +345,7 @@ x-init="$watch('formReason', value => {
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="bg-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors" x-text="translations[currentLang].cta"></a>
                 </div>
 
                 <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
@@ -307,7 +367,7 @@ x-init="$watch('formReason', value => {
                         <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
                     </div>
 
-                    <a href="contactos.html" class="bg-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
                 </div>
             </div>
         </nav>
@@ -594,6 +654,11 @@ x-init="$watch('formReason', value => {
             </div>
         </div>
     </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/351YOUR_PHONE_NUMBER?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20serviços%20AVAC." target="_blank" class="whatsapp-float" title="Fale connosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
 </body>
 </html>
