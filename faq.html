@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perguntas Frequentes - Gmsavac</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-navy: #0B1120;
+            --tech-blue: #0EA5E9;
+            --engineering-grey: #64748B;
+            --ice-white: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .header-solid {
+            background-color: var(--brand-navy);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-navy': '#0B1120',
+                        'tech-blue': '#0EA5E9',
+                        'engineering-grey': '#64748B',
+                        'ice-white': '#F8FAFC',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ice-white" x-data="{
+    scrolled: false,
+    mobileMenuOpen: false,
+    currentLang: 'pt',
+    activeCategory: 'geral',
+    openFaq: null,
+    translations: {
+        pt: {
+            home: 'Início',
+            about: 'Gmsavac',
+            services: 'Serviços',
+            products: 'Produtos',
+            projects: 'Projetos',
+            cta: 'Peça já o seu orçamento'
+        },
+        en: {
+            home: 'Home',
+            about: 'About',
+            services: 'Services',
+            products: 'Products',
+            projects: 'Projects',
+            cta: 'Request a Quote'
+        }
+    }
+}"
+@scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <!-- Header -->
+    <header :class="scrolled ? 'header-solid' : 'bg-brand-navy'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="GMSAVAC" class="h-12 w-auto" style="filter: brightness(0) invert(1);">
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-6">
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors" x-text="translations[currentLang].cta"></a>
+                </div>
+
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
+                    <i class="fas" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+                </button>
+            </div>
+
+            <div x-show="mobileMenuOpen" x-transition class="lg:hidden mt-6 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2 w-fit">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-brand-navy pt-32 pb-16 text-white">
+        <div class="container mx-auto px-6">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center gap-2 text-sm mb-6 text-gray-400">
+                <a href="index.html" class="hover:text-tech-blue transition-colors">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Perguntas Frequentes</span>
+            </div>
+
+            <div class="max-w-4xl">
+                <h1 class="font-display font-800 text-5xl md:text-6xl mb-6">Perguntas Frequentes</h1>
+                <p class="text-xl text-gray-300">
+                    Encontre respostas às dúvidas mais comuns sobre os nossos serviços, produtos e processos AVAC.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                <div class="p-6 bg-ice-white rounded-xl">
+                    <i class="fas fa-question-circle text-tech-blue text-3xl mb-3"></i>
+                    <div class="font-display font-700 text-2xl text-brand-navy">40+</div>
+                    <div class="text-engineering-grey text-sm">Perguntas Respondidas</div>
+                </div>
+                <div class="p-6 bg-ice-white rounded-xl">
+                    <i class="fas fa-clock text-tech-blue text-3xl mb-3"></i>
+                    <div class="font-display font-700 text-2xl text-brand-navy">&lt;24h</div>
+                    <div class="text-engineering-grey text-sm">Tempo de Resposta</div>
+                </div>
+                <div class="p-6 bg-ice-white rounded-xl">
+                    <i class="fas fa-phone-alt text-tech-blue text-3xl mb-3"></i>
+                    <div class="font-display font-700 text-2xl text-brand-navy">24/7</div>
+                    <div class="text-engineering-grey text-sm">Suporte Urgências</div>
+                </div>
+                <div class="p-6 bg-ice-white rounded-xl">
+                    <i class="fas fa-users text-tech-blue text-3xl mb-3"></i>
+                    <div class="font-display font-700 text-2xl text-brand-navy">500+</div>
+                    <div class="text-engineering-grey text-sm">Clientes Satisfeitos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Categories -->
+    <section class="py-16 bg-ice-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button @click="activeCategory = 'geral'"
+                        :class="activeCategory === 'geral' ? 'bg-tech-blue text-white' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="px-6 py-3 rounded-lg font-semibold transition-all">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Geral
+                </button>
+                <button @click="activeCategory = 'servicos'"
+                        :class="activeCategory === 'servicos' ? 'bg-tech-blue text-white' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="px-6 py-3 rounded-lg font-semibold transition-all">
+                    <i class="fas fa-tools mr-2"></i>
+                    Serviços
+                </button>
+                <button @click="activeCategory = 'instalacao'"
+                        :class="activeCategory === 'instalacao' ? 'bg-tech-blue text-white' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="px-6 py-3 rounded-lg font-semibold transition-all">
+                    <i class="fas fa-wrench mr-2"></i>
+                    Instalação
+                </button>
+                <button @click="activeCategory = 'manutencao'"
+                        :class="activeCategory === 'manutencao' ? 'bg-tech-blue text-white' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="px-6 py-3 rounded-lg font-semibold transition-all">
+                    <i class="fas fa-cog mr-2"></i>
+                    Manutenção
+                </button>
+                <button @click="activeCategory = 'tecnicas'"
+                        :class="activeCategory === 'tecnicas' ? 'bg-tech-blue text-white' : 'bg-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="px-6 py-3 rounded-lg font-semibold transition-all">
+                    <i class="fas fa-microchip mr-2"></i>
+                    Técnicas
+                </button>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- GERAL Category -->
+                <div x-show="activeCategory === 'geral'" x-transition class="space-y-4">
+                    <h2 class="font-display font-800 text-3xl text-brand-navy mb-8">Perguntas Gerais</h2>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'g1' ? null : 'g1'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Qual o prazo de resposta a um pedido de orçamento?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'g1' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'g1'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Respondemos a todos os pedidos de orçamento em menos de 24 horas úteis. Para projetos residenciais simples, geralmente enviamos o orçamento no mesmo dia. Para projetos comerciais ou industriais mais complexos, agendamos uma visita técnica gratuita para avaliar as necessidades específicas e garantir a precisão do orçamento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'g2' ? null : 'g2'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Trabalham em que zonas geográficas?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'g2' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'g2'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                A nossa área de intervenção principal é a Grande Lisboa e região de Setúbal. No entanto, para projetos de maior dimensão (comerciais ou industriais), trabalhamos em todo o território nacional. Contacte-nos para confirmar disponibilidade na sua zona.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'g3' ? null : 'g3'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Quais as formas de pagamento aceites?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'g3' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'g3'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Aceitamos diversas formas de pagamento para maior conveniência:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Transferência bancária</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Multibanco</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>MB Way</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Cheque (para empresas)</span>
+                                </li>
+                            </ul>
+                            <p class="text-engineering-grey leading-relaxed mt-3">
+                                Para projetos de maior valor, oferecemos planos de pagamento faseados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'g4' ? null : 'g4'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Têm certificações e seguros?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'g4' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'g4'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Sim, a GMSAVAC possui todas as certificações necessárias:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-certificate text-tech-blue mt-1"></i>
+                                    <span>Certificação ISO 9001 (Gestão de Qualidade)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-certificate text-tech-blue mt-1"></i>
+                                    <span>Certificação F-Gas (Manipulação de Gases Fluorados)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-certificate text-tech-blue mt-1"></i>
+                                    <span>Registo ADENE (Eficiência Energética)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-shield-alt text-tech-blue mt-1"></i>
+                                    <span>Seguro de Responsabilidade Civil até 500.000€</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'g5' ? null : 'g5'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Disponibilizam serviço de urgência?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'g5' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'g5'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Sim. Temos equipa de assistência técnica 24/7 para clientes com contrato de manutenção premium. Para outros casos, garantimos resposta em 2 horas durante o horário laboral (9h-18h) e atendimento de urgências graves em menos de 4 horas, mesmo aos fins de semana.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SERVICOS Category -->
+                <div x-show="activeCategory === 'servicos'" x-transition class="space-y-4">
+                    <h2 class="font-display font-800 text-3xl text-brand-navy mb-8">Serviços</h2>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 's1' ? null : 's1'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Que serviços oferece a GMSAVAC?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 's1' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 's1'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Oferecemos uma gama completa de serviços AVAC:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-tech-blue mt-1"></i>
+                                    <span><strong>Instalação:</strong> Sistemas residenciais, comerciais e industriais</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-tech-blue mt-1"></i>
+                                    <span><strong>Manutenção:</strong> Preventiva e corretiva, com contratos personalizados</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-tech-blue mt-1"></i>
+                                    <span><strong>Consultoria:</strong> Projetos AVAC, auditorias energéticas, fiscalização de obras</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-angle-right text-tech-blue mt-1"></i>
+                                    <span><strong>Reparação:</strong> Diagnóstico e resolução de avarias</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 's2' ? null : 's2'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Fazem manutenção de equipamentos de outras marcas?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 's2' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 's2'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Sim, a nossa equipa técnica está certificada para fazer manutenção e reparação de todas as marcas principais de equipamentos AVAC, incluindo Daikin, Mitsubishi, LG, Samsung, Toshiba, Carrier, Fujitsu, entre outras. Temos acesso a peças originais e ferramentas especializadas para cada marca.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 's3' ? null : 's3'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Qual a diferença entre os planos de manutenção?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 's3' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 's3'" x-transition class="px-6 pb-5">
+                            <div class="space-y-4 text-engineering-grey">
+                                <div>
+                                    <strong class="text-brand-navy">Plano Básico:</strong>
+                                    <p>2 visitas anuais, limpeza de filtros, verificação de gás. Ideal para residências.</p>
+                                </div>
+                                <div>
+                                    <strong class="text-brand-navy">Plano Premium:</strong>
+                                    <p>4 visitas anuais, manutenção completa, prioridade em urgências, desconto 15% em peças, monitorização remota. Recomendado para comercial.</p>
+                                </div>
+                                <div>
+                                    <strong class="text-brand-navy">Plano Industrial:</strong>
+                                    <p>Visitas mensais, equipa dedicada, suporte 24/7, gestão de ativos, SLA personalizado. Para grandes instalações.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 's4' ? null : 's4'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">É obrigatório ter contrato de manutenção?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 's4' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 's4'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Não é obrigatório, mas é altamente recomendado. A manutenção regular aumenta a vida útil do equipamento em até 50%, reduz o consumo energético, previne avarias caras e mantém a garantia do fabricante válida. Também pode realizar manutenções avulsas, mas sairá mais caro a longo prazo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INSTALACAO Category -->
+                <div x-show="activeCategory === 'instalacao'" x-transition class="space-y-4">
+                    <h2 class="font-display font-800 text-3xl text-brand-navy mb-8">Instalação</h2>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'i1' ? null : 'i1'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Quanto tempo demora uma instalação?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'i1' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'i1'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                O prazo varia consoante o tipo de instalação:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li><strong>Ar condicionado mono-split:</strong> 4-6 horas</li>
+                                <li><strong>Sistema multi-split (2-4 unidades):</strong> 1-2 dias</li>
+                                <li><strong>Sistema VRF comercial:</strong> 3-7 dias</li>
+                                <li><strong>Chiller industrial:</strong> 2-4 semanas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'i2' ? null : 'i2'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Qual a garantia dos equipamentos instalados?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'i2' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'i2'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Todos os equipamentos incluem garantia do fabricante (geralmente 2-5 anos, dependendo da marca e modelo) mais 1 ano adicional de garantia GMSAVAC sobre a instalação e mão de obra. Alguns fabricantes oferecem até 7 anos de garantia em compressores.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'i3' ? null : 'i3'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">É necessária pré-instalação elétrica?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'i3' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'i3'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Sim, é necessário ter uma linha elétrica dedicada para o ar condicionado, com disjuntor adequado à potência do equipamento. Se não existir, podemos incluir a instalação elétrica no orçamento. Fazemos sempre uma visita prévia para avaliar as condições elétricas do local.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'i4' ? null : 'i4'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Podem instalar em edifícios antigos?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'i4' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'i4'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Sim, temos vasta experiência em instalações em edifícios antigos, incluindo prédios históricos. Utilizamos técnicas minimamente invasivas e temos soluções discretas que respeitam a estética do edifício. Podemos ocultar tubagens e cabos para manter a harmonia arquitetónica.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'i5' ? null : 'i5'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Fazem furação e acabamentos?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'i5' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'i5'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Sim, o nosso serviço é completo e inclui todas as furações necessárias (paredes exteriores e interiores), passagem de tubagens, selagem e acabamentos básicos. Deixamos o local limpo e em condições. Para acabamentos mais elaborados (gesso cartonado, pintura), podemos recomendar parceiros de confiança.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MANUTENCAO Category -->
+                <div x-show="activeCategory === 'manutencao'" x-transition class="space-y-4">
+                    <h2 class="font-display font-800 text-3xl text-brand-navy mb-8">Manutenção</h2>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'm1' ? null : 'm1'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Com que frequência devo fazer manutenção?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'm1' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'm1'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Recomendamos:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li><strong>Residencial:</strong> Pelo menos 1 vez por ano (idealmente antes do verão)</li>
+                                <li><strong>Comercial:</strong> 2-4 vezes por ano, dependendo do uso</li>
+                                <li><strong>Industrial:</strong> Mensal ou trimestral para equipamentos críticos</li>
+                            </ul>
+                            <p class="text-engineering-grey leading-relaxed mt-3">
+                                A frequência também depende do ambiente (presença de pó, humidade, etc.)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'm2' ? null : 'm2'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">O que inclui uma manutenção preventiva?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'm2' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'm2'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Uma manutenção preventiva completa inclui:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Limpeza e desinfeção de filtros e evaporador</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Verificação e recarga de gás refrigerante (se necessário)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Medição de temperaturas e pressões</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Análise de consumos elétricos</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Verificação de drenagem de condensados</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Inspeção de ligações elétricas</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-tech-blue mt-1"></i>
+                                    <span>Relatório técnico detalhado</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'm3' ? null : 'm3'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Posso fazer a manutenção eu próprio?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'm3' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'm3'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                Pode fazer limpezas básicas dos filtros (se forem acessíveis), mas não recomendamos ir além disso. A manipulação de gases refrigerantes requer certificação F-Gas obrigatória por lei. Além disso, manutenções inadequadas podem danificar o equipamento, anular a garantia e criar riscos de segurança. É sempre mais seguro e económico contratar profissionais certificados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 'm4' ? null : 'm4'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Quanto custa uma recarga de gás?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 'm4' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 'm4'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed">
+                                O custo varia conforme o tipo de gás e a quantidade necessária. Em média, uma recarga residencial custa entre 80-150€. No entanto, é importante saber que sistemas bem instalados e mantidos não perdem gás. Se precisar de recargas frequentes, há uma fuga que deve ser identificada e reparada primeiro, caso contrário estará a desperdiçar dinheiro.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TECNICAS Category -->
+                <div x-show="activeCategory === 'tecnicas'" x-transition class="space-y-4">
+                    <h2 class="font-display font-800 text-3xl text-brand-navy mb-8">Questões Técnicas</h2>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 't1' ? null : 't1'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Qual a diferença entre sistemas mono-split, multi-split e VRF?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 't1' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 't1'" x-transition class="px-6 pb-5">
+                            <div class="space-y-3 text-engineering-grey">
+                                <div>
+                                    <strong class="text-brand-navy">Mono-split:</strong>
+                                    <p>1 unidade exterior + 1 unidade interior. Solução mais simples e económica para climatizar um espaço.</p>
+                                </div>
+                                <div>
+                                    <strong class="text-brand-navy">Multi-split:</strong>
+                                    <p>1 unidade exterior + 2-5 unidades interiores. Ideal para apartamentos e pequenos escritórios.</p>
+                                </div>
+                                <div>
+                                    <strong class="text-brand-navy">VRF (Variable Refrigerant Flow):</strong>
+                                    <p>Sistema modular que pode ligar até 64 unidades interiores. Permite controlo individual, máxima eficiência energética. Usado em edifícios comerciais e grandes residências.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 't2' ? null : 't2'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Como calcular a potência (BTU) necessária?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 't2' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 't2'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Existe uma fórmula aproximada: <strong>(área em m² × 600) + (nº pessoas × 600) + fator solar</strong>
+                            </p>
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                No entanto, para um dimensionamento preciso, devemos considerar:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li>• Pé-direito da sala</li>
+                                <li>• Orientação solar e isolamento térmico</li>
+                                <li>• Número de janelas e tipo de vidros</li>
+                                <li>• Equipamentos que geram calor</li>
+                                <li>• Andar (topo, intermédio)</li>
+                            </ul>
+                            <p class="text-engineering-grey leading-relaxed mt-3">
+                                Use a nossa calculadora no site ou contacte-nos para dimensionamento profissional.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 't3' ? null : 't3'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Qual a diferença entre tecnologia Inverter e On/Off?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 't3' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 't3'" x-transition class="px-6 pb-5">
+                            <div class="space-y-3 text-engineering-grey">
+                                <div>
+                                    <strong class="text-brand-navy">On/Off (tecnologia antiga):</strong>
+                                    <p>Liga e desliga constantemente. Mais consumo, menos conforto, mais ruidoso.</p>
+                                </div>
+                                <div>
+                                    <strong class="text-brand-navy">Inverter (tecnologia moderna):</strong>
+                                    <p>Ajusta continuamente a velocidade do compressor. Poupança até 40% de energia, temperatura mais estável, muito mais silencioso. Todos os nossos equipamentos são Inverter.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 't4' ? null : 't4'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Que tipo de gás refrigerante é mais ecológico?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 't4' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 't4'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Os gases mais ecológicos atualmente são:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li><strong>R32:</strong> GWP (Potencial de Aquecimento Global) de 675. Mais eficiente e ecológico que o R410A.</li>
+                                <li><strong>R290 (Propano):</strong> GWP de apenas 3. Natural e muito eficiente, mas requer precauções de segurança.</li>
+                                <li><strong>R454B:</strong> Próxima geração, GWP de 466. Substituirá o R410A.</li>
+                            </ul>
+                            <p class="text-engineering-grey leading-relaxed mt-3">
+                                Recomendamos equipamentos com R32 para uso geral, que é o padrão atual mais equilibrado entre eficiência e sustentabilidade.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <button @click="openFaq = openFaq === 't5' ? null : 't5'"
+                                class="w-full px-6 py-5 flex items-center justify-between text-left">
+                            <span class="font-display font-700 text-lg text-brand-navy pr-4">Ar condicionado consome muita eletricidade?</span>
+                            <i class="fas transition-transform flex-shrink-0" :class="openFaq === 't5' ? 'fa-chevron-up text-tech-blue' : 'fa-chevron-down'"></i>
+                        </button>
+                        <div x-show="openFaq === 't5'" x-transition class="px-6 pb-5">
+                            <p class="text-engineering-grey leading-relaxed mb-3">
+                                Depende da eficiência energética (classe A+++, A++, etc.) e do uso. Um ar condicionado moderno Inverter A+++ de 12.000 BTU consome aproximadamente:
+                            </p>
+                            <ul class="space-y-2 text-engineering-grey">
+                                <li>• <strong>Por hora:</strong> 0,8-1,2 kWh (10-15 cêntimos)</li>
+                                <li>• <strong>8 horas/dia durante 1 mês:</strong> 25-30€</li>
+                            </ul>
+                            <p class="text-engineering-grey leading-relaxed mt-3">
+                                Dicas para economizar: manter temperatura em 23-25°C, fazer manutenções regulares, usar modo Sleep/Eco, não deixar portas/janelas abertas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Still Have Questions CTA -->
+    <section class="py-20 bg-brand-navy text-white">
+        <div class="container mx-auto px-6 text-center">
+            <i class="fas fa-question-circle text-tech-blue text-6xl mb-6"></i>
+            <h2 class="font-display font-800 text-4xl md:text-5xl mb-6">
+                Não encontrou a resposta que procurava?
+            </h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                A nossa equipa está disponível para esclarecer todas as suas dúvidas. Entre em contacto connosco.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contactos.html" class="inline-block bg-tech-blue text-white px-10 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 transition-all transform hover:scale-105">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Enviar Mensagem
+                </a>
+                <a href="tel:+351910000147" class="inline-block border-2 border-white text-white px-10 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-brand-navy transition-all">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    Ligar Agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <img src="logo.png" alt="GMSAVAC" class="h-8 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Soluções de engenharia AVAC de excelência para projetos industriais, comerciais e residenciais.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Links Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-tech-blue transition-colors">Início</a></li>
+                        <li><a href="sobre.html" class="text-gray-400 hover:text-tech-blue transition-colors">Sobre Nós</a></li>
+                        <li><a href="projetos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Projetos</a></li>
+                        <li><a href="contactos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Contactos</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-tech-blue transition-colors">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Serviços</h4>
+                    <ul class="space-y-3">
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Instalação</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Manutenção</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Consultoria</a></li>
+                        <li><a href="produtos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Produtos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Certificações</h4>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ISO 9001</div>
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ADENE</div>
+                    </div>
+                    <h4 class="font-display font-700 text-lg mb-4">Newsletter</h4>
+                    <form class="flex">
+                        <input type="email" placeholder="Seu email" class="flex-1 px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 focus:outline-none focus:border-tech-blue">
+                        <button type="submit" class="bg-tech-blue px-6 py-2 rounded-r-lg hover:bg-blue-600 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 GMSAVAC. Todos os direitos reservados.
+                </p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Política de Privacidade</a>
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Termos de Serviço</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

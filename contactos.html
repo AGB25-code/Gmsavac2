@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos - Gmsavac</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-navy: #0B1120;
+            --tech-blue: #0EA5E9;
+            --engineering-grey: #64748B;
+            --ice-white: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .header-solid {
+            background-color: var(--brand-navy);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .modern-input {
+            position: relative;
+        }
+
+        .modern-input input,
+        .modern-input select,
+        .modern-input textarea {
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid #E5E7EB;
+            padding: 0.75rem 0;
+            transition: border-color 0.3s ease;
+        }
+
+        .modern-input input:focus,
+        .modern-input select:focus,
+        .modern-input textarea:focus {
+            outline: none;
+            border-bottom-color: var(--tech-blue);
+        }
+
+        .modern-input label {
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            color: var(--engineering-grey);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .modern-input input:focus + label,
+        .modern-input input:not(:placeholder-shown) + label,
+        .modern-input select:focus + label,
+        .modern-input select:valid + label,
+        .modern-input textarea:focus + label,
+        .modern-input textarea:not(:placeholder-shown) + label {
+            top: -1.25rem;
+            font-size: 0.75rem;
+            color: var(--tech-blue);
+        }
+
+        .contact-card {
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-navy': '#0B1120',
+                        'tech-blue': '#0EA5E9',
+                        'engineering-grey': '#64748B',
+                        'ice-white': '#F8FAFC',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ice-white" x-data="{
+    scrolled: false,
+    mobileMenuOpen: false,
+    currentLang: 'pt',
+    formReason: '',
+    showUrgency: false,
+    showBuildingType: false,
+    translations: {
+        pt: {
+            home: 'Início',
+            about: 'Gmsavac',
+            services: 'Serviços',
+            products: 'Produtos',
+            projects: 'Projetos',
+            cta: 'Peça já o seu orçamento',
+            breadcrumbContacts: 'Contactos',
+            pageTitle: 'Fale Connosco',
+            pageSubtitle: 'Estamos disponíveis para ajudar com o seu projeto AVAC. Entre em contacto através de qualquer um dos canais abaixo.',
+            contactTitle: 'Entre em Contacto',
+            phoneLabel: 'Telefone',
+            phoneHours: 'Seg-Sex: 9h-18h',
+            emailLabel: 'Email',
+            emailText: 'Resposta em 24h',
+            locationLabel: 'Localização',
+            locationCity: 'São Pedro da Cova',
+            formTitle: 'Envie-nos uma Mensagem',
+            formName: 'Nome Completo',
+            formNamePlaceholder: 'O seu nome',
+            formEmail: 'Email',
+            formEmailPlaceholder: 'seuemail@exemplo.com',
+            formPhone: 'Telefone',
+            formPhonePlaceholder: '+351 ...',
+            formReason: 'Motivo do Contacto',
+            formReasonPlaceholder: 'Selecione o motivo',
+            formReasonBudget: 'Orçamento de Projeto',
+            formReasonMaintenance: 'Manutenção/Assistência',
+            formReasonConsulting: 'Consultoria Técnica',
+            formReasonOther: 'Outro Assunto',
+            formBuildingType: 'Tipo de Edifício',
+            formBuildingPlaceholder: 'Selecione o tipo',
+            formBuildingIndustrial: 'Industrial',
+            formBuildingCommercial: 'Comercial',
+            formBuildingResidential: 'Residencial',
+            formUrgency: 'Urgência',
+            formUrgencyPlaceholder: 'Selecione a urgência',
+            formUrgencyHigh: 'Alta - Necessita intervenção imediata',
+            formUrgencyMedium: 'Média - Nos próximos dias',
+            formUrgencyLow: 'Baixa - Sem urgência',
+            formMessage: 'Mensagem',
+            formMessagePlaceholder: 'Descreva o seu projeto ou necessidade...',
+            formConsent: 'Aceito a Política de Privacidade e o processamento dos meus dados pessoais.',
+            formSubmit: 'Enviar Mensagem',
+            whereAreWe: 'Onde Estamos',
+            addressLabel: 'Endereço',
+            officeHours: 'Horário de Atendimento',
+            officeHoursWeekdays: 'Segunda a Sexta: 9h - 18h',
+            officeHoursSaturdays: 'Sábados: 9h - 13h',
+            officeHoursEmergency: 'Urgências 24/7',
+            socialMedia: 'Redes Sociais',
+            socialMediaDesc: 'Siga-nos nas redes sociais',
+            footerAbout: 'Soluções de engenharia AVAC de excelência para projetos industriais, comerciais e residenciais.',
+            footerQuickLinks: 'Links Rápidos',
+            footerAboutUs: 'Sobre Nós',
+            footerContacts: 'Contactos',
+            footerFaq: 'Perguntas Frequentes',
+            footerServices: 'Serviços',
+            footerInstallation: 'Instalação',
+            footerMaintenance: 'Manutenção',
+            footerConsulting: 'Consultoria',
+            footerCertifications: 'Certificações',
+            footerNewsletter: 'Newsletter',
+            footerEmailPlaceholder: 'Seu email',
+            footerPrivacy: 'Política de Privacidade',
+            footerTerms: 'Termos de Serviço',
+            footerCopyright: '© 2025 GMSAVAC. Todos os direitos reservados.'
+        },
+        en: {
+            home: 'Home',
+            about: 'About',
+            services: 'Services',
+            products: 'Products',
+            projects: 'Projects',
+            cta: 'Request a Quote',
+            breadcrumbContacts: 'Contacts',
+            pageTitle: 'Get in Touch',
+            pageSubtitle: 'We are available to help with your HVAC project. Contact us through any of the channels below.',
+            contactTitle: 'Get in Touch',
+            phoneLabel: 'Phone',
+            phoneHours: 'Mon-Fri: 9am-6pm',
+            emailLabel: 'Email',
+            emailText: '24h response',
+            locationLabel: 'Location',
+            locationCity: 'São Pedro da Cova',
+            formTitle: 'Send us a Message',
+            formName: 'Full Name',
+            formNamePlaceholder: 'Your name',
+            formEmail: 'Email',
+            formEmailPlaceholder: 'youremail@example.com',
+            formPhone: 'Phone',
+            formPhonePlaceholder: '+351 ...',
+            formReason: 'Contact Reason',
+            formReasonPlaceholder: 'Select reason',
+            formReasonBudget: 'Project Budget',
+            formReasonMaintenance: 'Maintenance/Support',
+            formReasonConsulting: 'Technical Consulting',
+            formReasonOther: 'Other Matter',
+            formBuildingType: 'Building Type',
+            formBuildingPlaceholder: 'Select type',
+            formBuildingIndustrial: 'Industrial',
+            formBuildingCommercial: 'Commercial',
+            formBuildingResidential: 'Residential',
+            formUrgency: 'Urgency',
+            formUrgencyPlaceholder: 'Select urgency',
+            formUrgencyHigh: 'High - Requires immediate intervention',
+            formUrgencyMedium: 'Medium - Within next few days',
+            formUrgencyLow: 'Low - Not urgent',
+            formMessage: 'Message',
+            formMessagePlaceholder: 'Describe your project or need...',
+            formConsent: 'I accept the Privacy Policy and the processing of my personal data.',
+            formSubmit: 'Send Message',
+            whereAreWe: 'Where We Are',
+            addressLabel: 'Address',
+            officeHours: 'Office Hours',
+            officeHoursWeekdays: 'Monday to Friday: 9am - 6pm',
+            officeHoursSaturdays: 'Saturdays: 9am - 1pm',
+            officeHoursEmergency: '24/7 Emergency',
+            socialMedia: 'Social Media',
+            socialMediaDesc: 'Follow us on social media',
+            footerAbout: 'Excellence HVAC engineering solutions for industrial, commercial and residential projects.',
+            footerQuickLinks: 'Quick Links',
+            footerAboutUs: 'About Us',
+            footerContacts: 'Contacts',
+            footerFaq: 'FAQ',
+            footerServices: 'Services',
+            footerInstallation: 'Installation',
+            footerMaintenance: 'Maintenance',
+            footerConsulting: 'Consulting',
+            footerCertifications: 'Certifications',
+            footerNewsletter: 'Newsletter',
+            footerEmailPlaceholder: 'Your email',
+            footerPrivacy: 'Privacy Policy',
+            footerTerms: 'Terms of Service',
+            footerCopyright: '© 2025 GMSAVAC. All rights reserved.'
+        }
+    }
+}"
+@scroll.window="scrolled = (window.pageYOffset > 50)"
+x-init="$watch('formReason', value => {
+    showUrgency = value === 'manutencao';
+    showBuildingType = value === 'orcamento';
+})">
+
+    <!-- Header -->
+    <header :class="scrolled ? 'header-solid' : 'bg-brand-navy'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="GMSAVAC" class="h-12 w-auto" style="filter: brightness(0) invert(1);">
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-6">
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="bg-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors" x-text="translations[currentLang].cta"></a>
+                </div>
+
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
+                    <i class="fas" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+                </button>
+            </div>
+
+            <div x-show="mobileMenuOpen" x-transition class="lg:hidden mt-6 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2 w-fit">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="bg-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-brand-navy pt-32 pb-16 text-white">
+        <div class="container mx-auto px-6">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center gap-2 text-sm mb-6 text-gray-400">
+                <a href="index.html" class="hover:text-tech-blue transition-colors" x-text="translations[currentLang].home"></a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white" x-text="translations[currentLang].breadcrumbContacts"></span>
+            </div>
+
+            <h1 class="font-display font-800 text-5xl md:text-6xl mb-6" x-text="translations[currentLang].pageTitle"></h1>
+            <p class="text-xl text-gray-300 max-w-3xl" x-text="translations[currentLang].pageSubtitle">
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Phone -->
+                <div class="contact-card bg-ice-white rounded-xl p-8 text-center shadow-md">
+                    <div class="w-16 h-16 bg-tech-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-700 text-xl text-brand-navy mb-2" x-text="translations[currentLang].phoneLabel"></h3>
+                    <p class="text-engineering-grey mb-3" x-text="translations[currentLang].phoneHours"></p>
+                    <a href="tel:+351910000147" class="text-tech-blue font-semibold text-lg hover:underline">
+                        +351 910 000 147
+                    </a>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-card bg-ice-white rounded-xl p-8 text-center shadow-md">
+                    <div class="w-16 h-16 bg-tech-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-700 text-xl text-brand-navy mb-2" x-text="translations[currentLang].emailLabel"></h3>
+                    <p class="text-engineering-grey mb-3" x-text="translations[currentLang].emailText"></p>
+                    <a href="mailto:geral@gmsavac.pt" class="text-tech-blue font-semibold text-lg hover:underline">
+                        geral@gmsavac.pt
+                    </a>
+                </div>
+
+                <!-- Location -->
+                <div class="contact-card bg-ice-white rounded-xl p-8 text-center shadow-md">
+                    <div class="w-16 h-16 bg-tech-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-700 text-xl text-brand-navy mb-2" x-text="translations[currentLang].locationLabel"></h3>
+                    <p class="text-engineering-grey mb-3" x-text="translations[currentLang].locationCity"></p>
+                    <p class="text-tech-blue font-semibold">
+                        R. da Ervedosa 571
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form & Map Section -->
+    <section class="py-24 bg-ice-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="font-display font-800 text-4xl text-brand-navy mb-8" x-text="translations[currentLang].formTitle"></h2>
+
+                    <form class="space-y-8">
+                        <!-- Name -->
+                        <div class="modern-input">
+                            <input type="text" id="name" placeholder=" " class="w-full text-brand-navy" required>
+                            <label for="name" x-text="translations[currentLang].formName"></label>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="modern-input">
+                            <input type="email" id="email" placeholder=" " class="w-full text-brand-navy" required>
+                            <label for="email" x-text="translations[currentLang].formEmail"></label>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="modern-input">
+                            <input type="tel" id="phone" placeholder=" " class="w-full text-brand-navy" required>
+                            <label for="phone" x-text="translations[currentLang].formPhone"></label>
+                        </div>
+
+                        <!-- Reason (Conditional) -->
+                        <div>
+                            <label for="reason" class="block text-engineering-grey mb-2 text-sm font-semibold" x-text="translations[currentLang].formReason"></label>
+                            <select x-model="formReason" id="reason" class="w-full bg-white border-b-2 border-gray-300 px-0 py-3 text-brand-navy focus:outline-none focus:border-tech-blue" required>
+                                <option value="" disabled selected x-text="translations[currentLang].formReasonPlaceholder"></option>
+                                <option value="orcamento" x-text="translations[currentLang].formReasonBudget"></option>
+                                <option value="manutencao" x-text="translations[currentLang].formReasonMaintenance"></option>
+                                <option value="duvida" x-text="translations[currentLang].formReasonConsulting"></option>
+                                <option value="outro" x-text="translations[currentLang].formReasonOther"></option>
+                            </select>
+                        </div>
+
+                        <!-- Conditional: Building Type (if Orçamento) -->
+                        <div x-show="showBuildingType" x-transition class="modern-input">
+                            <select id="building" class="w-full text-brand-navy" required>
+                                <option value="" disabled selected x-text="translations[currentLang].formBuildingPlaceholder"></option>
+                                <option value="residencial" x-text="translations[currentLang].formBuildingResidential"></option>
+                                <option value="comercial" x-text="translations[currentLang].formBuildingCommercial"></option>
+                                <option value="industrial" x-text="translations[currentLang].formBuildingIndustrial"></option>
+                            </select>
+                        </div>
+
+                        <!-- Conditional: Urgency (if Manutenção) -->
+                        <div x-show="showUrgency" x-transition>
+                            <label class="block text-engineering-grey mb-3 text-sm font-semibold" x-text="translations[currentLang].formUrgency"></label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="urgency" value="baixa" class="text-tech-blue focus:ring-tech-blue">
+                                    <span class="text-brand-navy" x-text="translations[currentLang].formUrgencyLow"></span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="urgency" value="media" class="text-tech-blue focus:ring-tech-blue">
+                                    <span class="text-brand-navy" x-text="translations[currentLang].formUrgencyMedium"></span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="urgency" value="alta" class="text-tech-blue focus:ring-tech-blue" checked>
+                                    <span class="text-brand-navy" x-text="translations[currentLang].formUrgencyHigh"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="modern-input">
+                            <textarea id="message" placeholder=" " rows="5" class="w-full text-brand-navy resize-none" required></textarea>
+                            <label for="message" x-text="translations[currentLang].formMessage"></label>
+                        </div>
+
+                        <!-- Privacy -->
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="privacy" class="mt-1 text-tech-blue focus:ring-tech-blue" required>
+                            <label for="privacy" class="text-sm text-engineering-grey" x-text="translations[currentLang].formConsent">
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full bg-tech-blue text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-3">
+                            <i class="fas fa-paper-plane"></i>
+                            <span x-text="translations[currentLang].formSubmit"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Onde Estamos -->
+                <div>
+                    <h2 class="font-display font-800 text-4xl text-brand-navy mb-8" x-text="translations[currentLang].whereAreWe"></h2>
+
+                    <div class="space-y-4">
+                        <!-- Address Card -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6 hover:border-tech-blue transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-tech-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-tech-blue"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-display font-600 text-brand-navy mb-2" x-text="translations[currentLang].addressLabel"></h4>
+                                    <p class="text-engineering-grey leading-relaxed">
+                                        R. da Ervedosa 571<br>
+                                        4510-264 São Pedro da Cova
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Office Hours Card -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6 hover:border-tech-blue transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-tech-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-tech-blue"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-display font-600 text-brand-navy mb-2" x-text="translations[currentLang].officeHours"></h4>
+                                    <p class="text-engineering-grey" x-text="translations[currentLang].officeHoursWeekdays"></p>
+                                    <p class="text-engineering-grey" x-text="translations[currentLang].officeHoursSaturdays"></p>
+                                    <p class="text-tech-blue font-semibold mt-2 text-sm" x-text="translations[currentLang].officeHoursEmergency"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Card -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6 hover:border-tech-blue transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-tech-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-share-alt text-tech-blue"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-display font-600 text-brand-navy mb-2" x-text="translations[currentLang].socialMedia"></h4>
+                                    <p class="text-engineering-grey mb-3 text-sm" x-text="translations[currentLang].socialMediaDesc"></p>
+                                    <div class="flex gap-2">
+                                        <a href="#" class="w-9 h-9 bg-brand-navy rounded-lg flex items-center justify-center text-white hover:bg-tech-blue transition-colors">
+                                            <i class="fab fa-linkedin-in text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-9 h-9 bg-brand-navy rounded-lg flex items-center justify-center text-white hover:bg-tech-blue transition-colors">
+                                            <i class="fab fa-facebook-f text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-9 h-9 bg-brand-navy rounded-lg flex items-center justify-center text-white hover:bg-tech-blue transition-colors">
+                                            <i class="fab fa-instagram text-sm"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <img src="logo.png" alt="GMSAVAC" class="h-8 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-400 mb-4 leading-relaxed" x-text="translations[currentLang].footerAbout">
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerQuickLinks"></h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].home"></a></li>
+                        <li><a href="sobre.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerAboutUs"></a></li>
+                        <li><a href="projetos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].projects"></a></li>
+                        <li><a href="contactos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerContacts"></a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerFaq"></a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerServices"></h4>
+                    <ul class="space-y-3">
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerInstallation"></a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerMaintenance"></a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerConsulting"></a></li>
+                        <li><a href="produtos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].products"></a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerCertifications"></h4>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ISO 9001</div>
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ADENE</div>
+                    </div>
+                    <h4 class="font-display font-700 text-lg mb-4" x-text="translations[currentLang].footerNewsletter"></h4>
+                    <form class="flex">
+                        <input type="email" :placeholder="translations[currentLang].footerEmailPlaceholder" class="flex-1 px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 focus:outline-none focus:border-tech-blue">
+                        <button type="submit" class="bg-tech-blue px-6 py-2 rounded-r-lg hover:bg-blue-600 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm" x-text="translations[currentLang].footerCopyright">
+                </p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerPrivacy"></a>
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerTerms"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

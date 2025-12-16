@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - Gmsavac</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-navy: #0B1120;
+            --tech-blue: #0EA5E9;
+            --engineering-grey: #64748B;
+            --ice-white: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .header-solid {
+            background-color: var(--brand-navy);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--tech-blue), var(--engineering-grey));
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background-color: var(--tech-blue);
+            border: 4px solid white;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .team-card {
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-navy': '#0B1120',
+                        'tech-blue': '#0EA5E9',
+                        'engineering-grey': '#64748B',
+                        'ice-white': '#F8FAFC',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ice-white" x-data="{
+    scrolled: false,
+    mobileMenuOpen: false,
+    currentLang: 'pt',
+    translations: {
+        pt: {
+            home: 'Início',
+            about: 'Gmsavac',
+            services: 'Serviços',
+            products: 'Produtos',
+            projects: 'Projetos',
+            cta: 'Peça já o seu orçamento'
+        },
+        en: {
+            home: 'Home',
+            about: 'About',
+            services: 'Services',
+            products: 'Products',
+            projects: 'Projects',
+            cta: 'Request a Quote'
+        }
+    }
+}"
+@scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <!-- Header -->
+    <header :class="scrolled ? 'header-solid' : 'bg-brand-navy'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="GMSAVAC" class="h-12 w-auto" style="filter: brightness(0) invert(1);">
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-tech-blue font-semibold" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-6">
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors" x-text="translations[currentLang].cta"></a>
+                </div>
+
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
+                    <i class="fas" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+                </button>
+            </div>
+
+            <div x-show="mobileMenuOpen" x-transition class="lg:hidden mt-6 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-tech-blue font-semibold" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2 w-fit">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-brand-navy pt-32 pb-16 text-white">
+        <div class="container mx-auto px-6">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center gap-2 text-sm mb-6 text-gray-400">
+                <a href="index.html" class="hover:text-tech-blue transition-colors">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Gmsavac</span>
+            </div>
+
+            <h1 class="font-display font-800 text-5xl md:text-6xl mb-6">Sobre a GMSAVAC</h1>
+            <p class="text-xl text-gray-300 max-w-3xl">
+                Engenharia AVAC de excelência, construindo conforto térmico com precisão e inovação desde 2005.
+            </p>
+        </div>
+    </section>
+
+    <!-- Company Timeline -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-20">
+                A Nossa História
+            </h2>
+
+            <div class="max-w-5xl mx-auto relative">
+                <!-- Timeline Line -->
+                <div class="timeline-line hidden md:block"></div>
+
+                <!-- Timeline Items -->
+                <div class="space-y-16">
+                    <!-- 2005 -->
+                    <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:text-right">
+                            <div class="bg-ice-white p-8 rounded-xl shadow-lg">
+                                <span class="inline-block bg-tech-blue text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">2005</span>
+                                <h3 class="font-display font-700 text-2xl text-brand-navy mb-3">Fundação da GMSAVAC</h3>
+                                <p class="text-engineering-grey">
+                                    Início da atividade com foco em climatização residencial e pequenos projetos comerciais.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                        <div class="timeline-dot hidden md:block" style="top: 50px;"></div>
+                    </div>
+
+                    <!-- 2010 -->
+                    <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                        <div class="hidden md:block"></div>
+                        <div>
+                            <div class="bg-ice-white p-8 rounded-xl shadow-lg">
+                                <span class="inline-block bg-tech-blue text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">2010</span>
+                                <h3 class="font-display font-700 text-2xl text-brand-navy mb-3">Expansão Comercial</h3>
+                                <p class="text-engineering-grey">
+                                    Parceria com marcas premium (Daikin, Mitsubishi) e entrada no segmento de edifícios de escritórios.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot hidden md:block" style="top: 50px;"></div>
+                    </div>
+
+                    <!-- 2015 -->
+                    <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:text-right">
+                            <div class="bg-ice-white p-8 rounded-xl shadow-lg">
+                                <span class="inline-block bg-tech-blue text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">2015</span>
+                                <h3 class="font-display font-700 text-2xl text-brand-navy mb-3">Certificação ISO 9001</h3>
+                                <p class="text-engineering-grey">
+                                    Reconhecimento internacional da qualidade dos nossos processos e serviços.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                        <div class="timeline-dot hidden md:block" style="top: 50px;"></div>
+                    </div>
+
+                    <!-- 2020 -->
+                    <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                        <div class="hidden md:block"></div>
+                        <div>
+                            <div class="bg-ice-white p-8 rounded-xl shadow-lg">
+                                <span class="inline-block bg-tech-blue text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">2020</span>
+                                <h3 class="font-display font-700 text-2xl text-brand-navy mb-3">Projetos Industriais</h3>
+                                <p class="text-engineering-grey">
+                                    Entrada no segmento industrial com sistemas de climatização de grande porte e chillers.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot hidden md:block" style="top: 50px;"></div>
+                    </div>
+
+                    <!-- 2024 -->
+                    <div class="relative grid md:grid-cols-2 gap-8 items-center">
+                        <div class="md:text-right">
+                            <div class="bg-ice-white p-8 rounded-xl shadow-lg">
+                                <span class="inline-block bg-tech-blue text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">2024</span>
+                                <h3 class="font-display font-700 text-2xl text-brand-navy mb-3">Inovação e Sustentabilidade</h3>
+                                <p class="text-engineering-grey">
+                                    +500 projetos concluídos, tecnologia IoT e foco em eficiência energética máxima.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:block"></div>
+                        <div class="timeline-dot hidden md:block" style="top: 50px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners & Certifications -->
+    <section class="py-24 bg-ice-white">
+        <div class="container mx-auto px-6">
+            <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-20">
+                Parceiros e Certificações
+            </h2>
+
+            <!-- Partners -->
+            <div class="mb-16">
+                <h3 class="font-display font-700 text-2xl text-center text-engineering-grey mb-10">
+                    Trabalhamos com as Melhores Marcas
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                    <div class="partner-logo bg-white p-6 rounded-xl shadow-md flex items-center justify-center h-32">
+                        <span class="font-display font-800 text-2xl text-gray-700">DAIKIN</span>
+                    </div>
+                    <div class="partner-logo bg-white p-6 rounded-xl shadow-md flex items-center justify-center h-32">
+                        <span class="font-display font-800 text-2xl text-gray-700">Mitsubishi</span>
+                    </div>
+                    <div class="partner-logo bg-white p-6 rounded-xl shadow-md flex items-center justify-center h-32">
+                        <span class="font-display font-800 text-2xl text-gray-700">LG</span>
+                    </div>
+                    <div class="partner-logo bg-white p-6 rounded-xl shadow-md flex items-center justify-center h-32">
+                        <span class="font-display font-800 text-2xl text-gray-700">Samsung</span>
+                    </div>
+                    <div class="partner-logo bg-white p-6 rounded-xl shadow-md flex items-center justify-center h-32">
+                        <span class="font-display font-800 text-2xl text-gray-700">Toshiba</span>
+                    </div>
+                    <div class="partner-logo bg-white p-6 rounded-xl shadow-md flex items-center justify-center h-32">
+                        <span class="font-display font-800 text-2xl text-gray-700">Carrier</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div>
+                <h3 class="font-display font-700 text-2xl text-center text-engineering-grey mb-10">
+                    Certificações e Qualidade
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                        <i class="fas fa-certificate text-tech-blue text-5xl mb-4"></i>
+                        <h4 class="font-display font-700 text-lg text-brand-navy">ISO 9001</h4>
+                        <p class="text-sm text-engineering-grey mt-2">Qualidade</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                        <i class="fas fa-leaf text-tech-blue text-5xl mb-4"></i>
+                        <h4 class="font-display font-700 text-lg text-brand-navy">ADENE</h4>
+                        <p class="text-sm text-engineering-grey mt-2">Eficiência Energética</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                        <i class="fas fa-shield-alt text-tech-blue text-5xl mb-4"></i>
+                        <h4 class="font-display font-700 text-lg text-brand-navy">CE</h4>
+                        <p class="text-sm text-engineering-grey mt-2">Conformidade Europeia</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                        <i class="fas fa-award text-tech-blue text-5xl mb-4"></i>
+                        <h4 class="font-display font-700 text-lg text-brand-navy">F-Gas</h4>
+                        <p class="text-sm text-engineering-grey mt-2">Gases Fluorados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-20">
+                A Nossa Equipa
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                <!-- Team Member 1 -->
+                <div class="team-card bg-ice-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-80 bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-8xl opacity-30"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-display font-700 text-xl text-brand-navy mb-2">Bruno Santos</h3>
+                        <p class="text-tech-blue font-semibold mb-4">CEO & Fundador</p>
+                        <p class="text-engineering-grey text-sm mb-4">
+                            Engenheiro Mecânico com 20+ anos de experiência em AVAC
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 text-tech-blue hover:text-blue-700 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card bg-ice-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-80 bg-gradient-to-br from-blue-700 to-blue-900 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-8xl opacity-30"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-display font-700 text-xl text-brand-navy mb-2">Maria Silva</h3>
+                        <p class="text-tech-blue font-semibold mb-4">Diretora Técnica</p>
+                        <p class="text-engineering-grey text-sm mb-4">
+                            Especialista em eficiência energética e sistemas VRF
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 text-tech-blue hover:text-blue-700 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card bg-ice-white rounded-xl overflow-hidden shadow-lg">
+                    <div class="h-80 bg-gradient-to-br from-teal-700 to-teal-900 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-8xl opacity-30"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-display font-700 text-xl text-brand-navy mb-2">Pedro Santos</h3>
+                        <p class="text-tech-blue font-semibold mb-4">Diretor de Projetos</p>
+                        <p class="text-engineering-grey text-sm mb-4">
+                            Gestão de obras industriais e comerciais de grande escala
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 text-tech-blue hover:text-blue-700 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-brand-navy">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-display font-800 text-4xl md:text-5xl text-white mb-6">
+                Pronto para o seu próximo projeto?
+            </h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Fale connosco e descubra como podemos criar a solução AVAC perfeita para as suas necessidades.
+            </p>
+            <a href="contactos.html" class="inline-block bg-tech-blue text-white px-10 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 transition-all transform hover:scale-105">
+                Entrar em Contacto
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <img src="logo.png" alt="GMSAVAC" class="h-8 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Soluções de engenharia AVAC de excelência para projetos industriais, comerciais e residenciais.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Links Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-tech-blue transition-colors">Início</a></li>
+                        <li><a href="sobre.html" class="text-gray-400 hover:text-tech-blue transition-colors">Sobre Nós</a></li>
+                        <li><a href="projetos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Projetos</a></li>
+                        <li><a href="contactos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Contactos</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-tech-blue transition-colors">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Serviços</h4>
+                    <ul class="space-y-3">
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Instalação</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Manutenção</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Consultoria</a></li>
+                        <li><a href="produtos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Produtos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Certificações</h4>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ISO 9001</div>
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ADENE</div>
+                    </div>
+                    <h4 class="font-display font-700 text-lg mb-4">Newsletter</h4>
+                    <form class="flex">
+                        <input type="email" placeholder="Seu email" class="flex-1 px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 focus:outline-none focus:border-tech-blue">
+                        <button type="submit" class="bg-tech-blue px-6 py-2 rounded-r-lg hover:bg-blue-600 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 GMSAVAC. Todos os direitos reservados.
+                </p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Política de Privacidade</a>
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Termos de Serviço</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

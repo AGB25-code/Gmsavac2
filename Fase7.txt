@@ -1,0 +1,12 @@
+# TAREFA - FASE 7 (SOBRE NÓS)
+Cria a página `sobre.html`.
+
+1. **Timeline da Empresa:**
+   - Uma linha do tempo vertical elegante mostrando a evolução da GMSAVAC.
+
+2. **Grid de Parceiros e Certificações:**
+   - Logos em grelha cinzenta (grayscale) que ganham cor ao passar o rato.
+   - Inclui logos de marcas parceiras (Daikin, LG, Mitsubishi) e certificações (ISO, ADENE).
+
+3. **A Equipa (Liderança):**
+   - Cards sóbrios com foto profissional, nome e cargo. Links para LinkedIn.

@@ -1,0 +1,11 @@
+# TAREFA - FASE 5 (TEMPLATE DE SERVIÇO INDIVIDUAL)
+Cria o template `detalhe_servico.html` (ex: focado em "Instalação VRF").
+
+1. **Layout Lateral (Sticky Sidebar):**
+   - Esquerda: Navegação interna do serviço (Visão Geral, Especificações, Vantagens).
+   - Direita: Conteúdo rico.
+
+2. **Conteúdo Técnico:**
+   - Blocos de texto com tipografia muito legível.
+   - "Accordion" (Acordeão) para Especificações Técnicas (para não ocupar muito espaço).
+   - Gráfico de barras simples (usando CSS/HTML divs) comparando a eficiência energética de um sistema antigo vs novo sistema GMSAVAC.

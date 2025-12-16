@@ -1,0 +1,11 @@
+# TAREFA - FASE 6 (PORTEFÓLIO)
+Cria a página `portfolio.html`.
+
+1. **Slider "Antes e Depois":**
+   - Cria um componente onde uma imagem se sobrepõe a outra com uma barra deslizante no meio (use um script simples ou CSS trick).
+   - Legenda: "Obra Hotel X - Substituição de Chiller".
+
+2. **Galeria de Projetos:**
+   - Grid masonry (tijolos desencontrados) de fotos de alta qualidade.
+   - Filtros no topo: Todos, Hotelaria, Moradias, Indústria.
+   - Cada item do portfolio deve ter uma etiqueta "Hover" que mostra o Local e o Tipo de Sistema.

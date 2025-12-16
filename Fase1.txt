@@ -1,0 +1,30 @@
+# SYSTEM ROLE
+Atua como Lead UI/UX Designer e Senior Frontend Developer. O teu objetivo é criar uma base sólida para um site corporativo "Enterprise Level".
+
+# PROJETO: GMSAVAC (Soluções de Engenharia AVAC)
+- Estilo: Premium, Tecnológico, Minimalista, Engenharia de Precisão.
+- Stack: HTML5, Tailwind CSS (CDN), Alpine.js (para interatividade), FontAwesome.
+
+# TAREFA - FASE 1 (SETUP & LAYOUT)
+Cria um ficheiro HTML que servirá de base (layout mestre), contendo apenas o Header e o Footer, com um <main> vazio no meio.
+
+1. **Design System (Tailwind Config no <style>):**
+   - Cores:
+     - Brand Navy: #0B1120 (Fundo Hero/Footer)
+     - Tech Blue: #0EA5E9 (Acentos, Botões primários)
+     - Engineering Grey: #64748B (Texto secundário)
+     - Ice White: #F8FAFC (Fundo das secções claras)
+   - Fontes: Importa 'Plus Jakarta Sans' (Títulos) e 'Inter' (Corpo) do Google Fonts.
+   - Bordas: Usa 'rounded-none' ou 'rounded-sm' para um look mais industrial/sério, ou 'rounded-xl' para mais amigável. Escolhe o que parecer mais "High-End".
+
+2. **Header (Mega Menu):**
+   - Fundo transparente que se torna sólido (Navy) ao fazer scroll.
+   - Logo GMSAVAC (texto estilizado com peso 800).
+   - Menu Desktop com Dropdown em "Soluções" (Industrial, Comercial, Residencial).
+   - Botão CTA: "Agendar Consultoria" (Estilo 'Outline' que preenche ao passar o rato).
+
+3. **Footer "Fat":**
+   - 4 Colunas: Info Empresa, Links Rápidos, Serviços, Newsletter/Certificações.
+   - Copyright e Links Sociais em baixo.
+
+Gera o código completo, responsivo e esteticamente perfeito.

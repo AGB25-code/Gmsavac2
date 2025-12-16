@@ -1,0 +1,15 @@
+# TAREFA - FASE 3 (PÁGINA DE SERVIÇOS)
+Cria uma nova página `servicos.html`.
+
+1. **Header da Página:**
+   - Mais curto que o da Home. Título: "Soluções Integrais de Climatização".
+   - Breadcrumbs: Home > Serviços.
+
+2. **Tabela de Soluções Técnicas:**
+   - Cria uma secção visualmente rica dividida por abas (Tabs) usando Alpine.js.
+   - Abas: [Instalação], [Manutenção], [Consultoria].
+   - Ao clicar na aba, muda o conteúdo abaixo sem recarregar a página.
+   - Conteúdo: Lista de equipamentos com que trabalham (Daikin, Mitsubishi, etc.) e ícones de check listando as capacidades.
+
+3. **CTA de Urgência:**
+   - Faixa de destaque: "Precisa de assistência técnica urgente?" com botão para WhatsApp ou Telefone direto.

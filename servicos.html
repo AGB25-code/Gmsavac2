@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - Gmsavac</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-navy: #0B1120;
+            --tech-blue: #0EA5E9;
+            --engineering-grey: #64748B;
+            --ice-white: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .header-solid {
+            background-color: var(--brand-navy);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background-color: var(--tech-blue);
+            color: white;
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateX(8px);
+            border-color: var(--tech-blue);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-navy': '#0B1120',
+                        'tech-blue': '#0EA5E9',
+                        'engineering-grey': '#64748B',
+                        'ice-white': '#F8FAFC',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ice-white" x-data="{
+    scrolled: false,
+    mobileMenuOpen: false,
+    currentLang: 'pt',
+    activeTab: 'instalacao',
+    translations: {
+        pt: {
+            home: 'Início',
+            about: 'Gmsavac',
+            services: 'Serviços',
+            products: 'Produtos',
+            projects: 'Projetos',
+            cta: 'Peça já o seu orçamento'
+        },
+        en: {
+            home: 'Home',
+            about: 'About',
+            services: 'Services',
+            products: 'Products',
+            projects: 'Projects',
+            cta: 'Request a Quote'
+        }
+    }
+}"
+@scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <!-- Header -->
+    <header :class="scrolled ? 'header-solid' : 'bg-brand-navy'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="GMSAVAC" class="h-12 w-auto" style="filter: brightness(0) invert(1);">
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-tech-blue font-semibold" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-6">
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors" x-text="translations[currentLang].cta"></a>
+                </div>
+
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
+                    <i class="fas" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+                </button>
+            </div>
+
+            <div x-show="mobileMenuOpen" x-transition class="lg:hidden mt-6 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-tech-blue font-semibold" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2 w-fit">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:bg-tech-blue transition-colors inline-block text-center" x-text="translations[currentLang].cta"></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-brand-navy pt-32 pb-16 text-white">
+        <div class="container mx-auto px-6">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center gap-2 text-sm mb-6 text-gray-400">
+                <a href="index.html" class="hover:text-tech-blue transition-colors">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Serviços</span>
+            </div>
+
+            <h1 class="font-display font-800 text-5xl md:text-6xl mb-6">Soluções Integrais de Climatização</h1>
+            <p class="text-xl text-gray-300 max-w-3xl">
+                Da conceção à manutenção, oferecemos serviços completos de AVAC com tecnologia de ponta e profissionais certificados.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Tabs Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- Tab Navigation -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                <button @click="activeTab = 'instalacao'"
+                        :class="activeTab === 'instalacao' ? 'active' : 'bg-ice-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="tab-button px-8 py-4 rounded-lg font-semibold text-lg">
+                    <i class="fas fa-tools mr-2"></i>
+                    Instalação
+                </button>
+                <button @click="activeTab = 'manutencao'"
+                        :class="activeTab === 'manutencao' ? 'active' : 'bg-ice-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="tab-button px-8 py-4 rounded-lg font-semibold text-lg">
+                    <i class="fas fa-wrench mr-2"></i>
+                    Manutenção
+                </button>
+                <button @click="activeTab = 'consultoria'"
+                        :class="activeTab === 'consultoria' ? 'active' : 'bg-ice-white text-brand-navy hover:bg-engineering-grey hover:text-white'"
+                        class="tab-button px-8 py-4 rounded-lg font-semibold text-lg">
+                    <i class="fas fa-lightbulb mr-2"></i>
+                    Consultoria
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="max-w-6xl mx-auto">
+                <!-- Instalação Tab -->
+                <div x-show="activeTab === 'instalacao'" x-transition class="space-y-12">
+                    <div class="text-center mb-12">
+                        <h2 class="font-display font-800 text-4xl text-brand-navy mb-4">Instalação Profissional</h2>
+                        <p class="text-xl text-engineering-grey max-w-3xl mx-auto">
+                            Instalamos sistemas AVAC de todas as marcas premium, garantindo máximo desempenho e eficiência energética.
+                        </p>
+                    </div>
+
+                    <!-- Brands -->
+                    <div class="bg-ice-white p-8 rounded-xl">
+                        <h3 class="font-display font-700 text-2xl text-brand-navy mb-6 text-center">
+                            Marcas Parceiras
+                        </h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div class="flex items-center justify-center p-4 bg-white rounded-lg shadow">
+                                <span class="font-display font-800 text-xl text-gray-700">DAIKIN</span>
+                            </div>
+                            <div class="flex items-center justify-center p-4 bg-white rounded-lg shadow">
+                                <span class="font-display font-800 text-xl text-gray-700">Mitsubishi</span>
+                            </div>
+                            <div class="flex items-center justify-center p-4 bg-white rounded-lg shadow">
+                                <span class="font-display font-800 text-xl text-gray-700">LG</span>
+                            </div>
+                            <div class="flex items-center justify-center p-4 bg-white rounded-lg shadow">
+                                <span class="font-display font-800 text-xl text-gray-700">Samsung</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Capabilities -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="service-card border-l-4 border-gray-300 bg-ice-white p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-check-circle text-tech-blue text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-display font-700 text-xl text-brand-navy mb-2">Sistemas VRF</h4>
+                                    <p class="text-engineering-grey">Instalação de sistemas de caudal variável para edifícios comerciais e residenciais de alto padrão.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="service-card border-l-4 border-gray-300 bg-ice-white p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-check-circle text-tech-blue text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-display font-700 text-xl text-brand-navy mb-2">Chillers Industriais</h4>
+                                    <p class="text-engineering-grey">Montagem e arranque de equipamentos de grande porte para indústrias e centros comerciais.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="service-card border-l-4 border-gray-300 bg-ice-white p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-check-circle text-tech-blue text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-display font-700 text-xl text-brand-navy mb-2">Ventilação Mecânica</h4>
+                                    <p class="text-engineering-grey">Sistemas de ventilação controlada para garantir qualidade do ar interior superior.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="service-card border-l-4 border-gray-300 bg-ice-white p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-check-circle text-tech-blue text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-display font-700 text-xl text-brand-navy mb-2">Sistemas Multi-split</h4>
+                                    <p class="text-engineering-grey">Instalações residenciais e comerciais de pequena a média dimensão com eficiência máxima.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="service-card border-l-4 border-gray-300 bg-ice-white p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-check-circle text-tech-blue text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-display font-700 text-xl text-brand-navy mb-2">Controlo Inteligente</h4>
+                                    <p class="text-engineering-grey">Integração de sistemas de automação e monitorização remota via IoT.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="service-card border-l-4 border-gray-300 bg-ice-white p-6 rounded-lg">
+                            <div class="flex items-start gap-4">
+                                <i class="fas fa-check-circle text-tech-blue text-2xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-display font-700 text-xl text-brand-navy mb-2">Certificação Energética</h4>
+                                    <p class="text-engineering-grey">Todas as instalações incluem certificação e otimização de eficiência energética.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manutenção Tab -->
+                <div x-show="activeTab === 'manutencao'" x-transition class="space-y-12">
+                    <div class="text-center mb-12">
+                        <h2 class="font-display font-800 text-4xl text-brand-navy mb-4">Manutenção Preventiva e Corretiva</h2>
+                        <p class="text-xl text-engineering-grey max-w-3xl mx-auto">
+                            Contratos de manutenção personalizados para garantir o desempenho ideal dos seus equipamentos durante todo o ano.
+                        </p>
+                    </div>
+
+                    <!-- Maintenance Plans -->
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white border-2 border-gray-200 rounded-xl p-8 hover:border-tech-blue transition-all">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-shield-alt text-tech-blue text-5xl mb-4"></i>
+                                <h3 class="font-display font-700 text-2xl text-brand-navy mb-2">Plano Básico</h3>
+                                <p class="text-engineering-grey">Ideal para residências</p>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">2 visitas anuais</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">Limpeza de filtros</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">Verificação de gás</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">Relatório técnico</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-tech-blue text-white rounded-xl p-8 transform scale-105 shadow-xl">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-star text-white text-5xl mb-4"></i>
+                                <h3 class="font-display font-700 text-2xl mb-2">Plano Premium</h3>
+                                <p class="text-blue-100">Recomendado para comercial</p>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-white"></i>
+                                    <span>4 visitas anuais</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-white"></i>
+                                    <span>Manutenção completa</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-white"></i>
+                                    <span>Prioridade em urgências</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-white"></i>
+                                    <span>Desconto em peças 15%</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-white"></i>
+                                    <span>Monitorização remota</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white border-2 border-gray-200 rounded-xl p-8 hover:border-tech-blue transition-all">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-industry text-tech-blue text-5xl mb-4"></i>
+                                <h3 class="font-display font-700 text-2xl text-brand-navy mb-2">Plano Industrial</h3>
+                                <p class="text-engineering-grey">Para grandes instalações</p>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">Visitas mensais</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">Equipa dedicada</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">Suporte 24/7</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">Gestão de ativos</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-tech-blue"></i>
+                                    <span class="text-gray-700">SLA personalizado</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Services Included -->
+                    <div class="bg-ice-white p-8 rounded-xl">
+                        <h3 class="font-display font-700 text-2xl text-brand-navy mb-6 text-center">
+                            Serviços de Manutenção Incluídos
+                        </h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="flex items-center gap-3 p-4 bg-white rounded-lg">
+                                <i class="fas fa-spray-can text-tech-blue text-xl"></i>
+                                <span class="text-gray-700">Limpeza e desinfeção</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-4 bg-white rounded-lg">
+                                <i class="fas fa-thermometer-half text-tech-blue text-xl"></i>
+                                <span class="text-gray-700">Verificação de temperatura</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-4 bg-white rounded-lg">
+                                <i class="fas fa-wind text-tech-blue text-xl"></i>
+                                <span class="text-gray-700">Teste de caudais de ar</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-4 bg-white rounded-lg">
+                                <i class="fas fa-bolt text-tech-blue text-xl"></i>
+                                <span class="text-gray-700">Análise elétrica</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-4 bg-white rounded-lg">
+                                <i class="fas fa-flask text-tech-blue text-xl"></i>
+                                <span class="text-gray-700">Controlo de gases</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-4 bg-white rounded-lg">
+                                <i class="fas fa-chart-line text-tech-blue text-xl"></i>
+                                <span class="text-gray-700">Relatórios detalhados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultoria Tab -->
+                <div x-show="activeTab === 'consultoria'" x-transition class="space-y-12">
+                    <div class="text-center mb-12">
+                        <h2 class="font-display font-800 text-4xl text-brand-navy mb-4">Consultoria Especializada em AVAC</h2>
+                        <p class="text-xl text-engineering-grey max-w-3xl mx-auto">
+                            Apoiamos arquitetos, engenheiros e promotores na conceção de sistemas AVAC eficientes e sustentáveis.
+                        </p>
+                    </div>
+
+                    <!-- Consultoria Services -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-xl shadow-lg">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="p-3 bg-tech-blue/10 rounded-lg">
+                                    <i class="fas fa-drafting-compass text-tech-blue text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-700 text-xl text-brand-navy mb-2">Projeto AVAC</h3>
+                                    <p class="text-engineering-grey mb-4">
+                                        Desenvolvemos projetos completos de climatização e ventilação, dimensionados de acordo com as normas europeias.
+                                    </p>
+                                    <ul class="space-y-2 text-sm text-gray-700">
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Cálculos de cargas térmicas</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Desenhos técnicos AutoCAD</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Especificações de equipamento</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-xl shadow-lg">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="p-3 bg-tech-blue/10 rounded-lg">
+                                    <i class="fas fa-leaf text-tech-blue text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-700 text-xl text-brand-navy mb-2">Eficiência Energética</h3>
+                                    <p class="text-engineering-grey mb-4">
+                                        Auditorias energéticas e otimização de sistemas existentes para reduzir custos operacionais.
+                                    </p>
+                                    <ul class="space-y-2 text-sm text-gray-700">
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Auditorias energéticas</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Certificação energética</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Planos de otimização</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-xl shadow-lg">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="p-3 bg-tech-blue/10 rounded-lg">
+                                    <i class="fas fa-hard-hat text-tech-blue text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-700 text-xl text-brand-navy mb-2">Fiscalização de Obras</h3>
+                                    <p class="text-engineering-grey mb-4">
+                                        Acompanhamento técnico durante a execução para garantir conformidade com o projeto.
+                                    </p>
+                                    <ul class="space-y-2 text-sm text-gray-700">
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Visitas de fiscalização</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Controlo de qualidade</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Relatórios de progresso</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-xl shadow-lg">
+                            <div class="flex items-start gap-4 mb-4">
+                                <div class="p-3 bg-tech-blue/10 rounded-lg">
+                                    <i class="fas fa-microchip text-tech-blue text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-700 text-xl text-brand-navy mb-2">Automação e IoT</h3>
+                                    <p class="text-engineering-grey mb-4">
+                                        Integração de sistemas de gestão técnica e monitorização inteligente.
+                                    </p>
+                                    <ul class="space-y-2 text-sm text-gray-700">
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Sistemas BMS</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Monitorização remota</span>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <i class="fas fa-angle-right text-tech-blue"></i>
+                                            <span>Dashboards analíticos</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgent CTA Banner -->
+    <section class="py-16 bg-gradient-to-r from-red-600 to-orange-600 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <i class="fas fa-exclamation-triangle text-5xl animate-pulse"></i>
+                    <h2 class="font-display font-800 text-3xl md:text-4xl">
+                        Precisa de Assistência Técnica Urgente?
+                    </h2>
+                </div>
+                <p class="text-xl mb-8 opacity-90">
+                    Equipa técnica disponível 24/7 para emergências. Resposta garantida em 2 horas.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="tel:+351910000147" class="bg-white text-red-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-all inline-flex items-center justify-center gap-3">
+                        <i class="fas fa-phone-alt"></i>
+                        +351 910 000 147
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <img src="logo.png" alt="GMSAVAC" class="h-8 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Soluções de engenharia AVAC de excelência para projetos industriais, comerciais e residenciais.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Links Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-tech-blue transition-colors">Início</a></li>
+                        <li><a href="sobre.html" class="text-gray-400 hover:text-tech-blue transition-colors">Sobre Nós</a></li>
+                        <li><a href="projetos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Projetos</a></li>
+                        <li><a href="contactos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Contactos</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-tech-blue transition-colors">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Serviços</h4>
+                    <ul class="space-y-3">
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Instalação</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Manutenção</a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Consultoria</a></li>
+                        <li><a href="produtos.html" class="text-gray-400 hover:text-tech-blue transition-colors">Produtos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6">Certificações</h4>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ISO 9001</div>
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ADENE</div>
+                    </div>
+                    <h4 class="font-display font-700 text-lg mb-4">Newsletter</h4>
+                    <form class="flex">
+                        <input type="email" placeholder="Seu email" class="flex-1 px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 focus:outline-none focus:border-tech-blue">
+                        <button type="submit" class="bg-tech-blue px-6 py-2 rounded-r-lg hover:bg-blue-600 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2025 GMSAVAC. Todos os direitos reservados.
+                </p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Política de Privacidade</a>
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors">Termos de Serviço</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

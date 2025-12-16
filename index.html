@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmsavac - Soluções de Engenharia AVAC</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+
+        :root {
+            --brand-navy: #0B1120;
+            --tech-blue: #0EA5E9;
+            --engineering-grey: #64748B;
+            --ice-white: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .header-solid {
+            background-color: var(--brand-navy);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--tech-blue);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(11, 17, 32, 0.95) 0%, rgba(11, 17, 32, 0.85) 100%);
+        }
+
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: scale(1.1);
+            color: var(--tech-blue);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-navy': '#0B1120',
+                        'tech-blue': '#0EA5E9',
+                        'engineering-grey': '#64748B',
+                        'ice-white': '#F8FAFC',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ice-white text-gray-800" x-data="{
+    scrolled: false,
+    mobileMenuOpen: false,
+    currentLang: 'pt',
+    translations: {
+        pt: {
+            home: 'Início',
+            about: 'Gmsavac',
+            services: 'Serviços',
+            products: 'Produtos',
+            projects: 'Projetos',
+            cta: 'Peça já o seu orçamento',
+            heroTitle: 'Climatização de Precisão para Projetos Exigentes',
+            heroSubtitle: 'Soluções AVAC que combinam eficiência energética, conforto superior e tecnologia de ponta para espaços industriais, comerciais e residenciais.',
+            heroBtn1: 'Fale connosco',
+            heroBtn2: 'Ver Projetos',
+            expertiseTitle: 'A nossa expertise por setor',
+            industrial: 'Industrial',
+            indChillers: 'Chillers Industriais',
+            indVent: 'Ventilação Industrial',
+            indExhaust: 'Sistemas de Exaustão',
+            indAirQuality: 'Controlo de Qualidade do Ar',
+            commercial: 'Comercial',
+            comVRF: 'Sistemas VRF',
+            comOffice: 'Climatização de Escritórios',
+            comHotels: 'Hotéis e Restaurantes',
+            comRetail: 'Espaços Comerciais',
+            residential: 'Residencial',
+            resAC: 'Ar Condicionado Residencial',
+            resMultiSplit: 'Sistemas Multi-split',
+            resMechVent: 'Ventilação Mecânica',
+            resCentralHeat: 'Aquecimento Central',
+            whyTitle: 'Porquê GMSAVAC',
+            silentTech: 'Tecnologia Silenciosa',
+            silentDesc: 'Sistemas com redução de ruído até 90%',
+            energySaving: 'Poupança Energética',
+            energyDesc: 'Redução de consumo até 40%',
+            modernDesign: 'Design Moderno',
+            modernDesc: 'Integração perfeita com arquitetura',
+            smartMaint: 'Manutenção Inteligente',
+            smartDesc: 'Monitorização remota 24/7',
+            footerAbout: 'Soluções de engenharia AVAC de excelência para projetos industriais, comerciais e residenciais.',
+            footerQuickLinks: 'Links Rápidos',
+            footerAboutUs: 'Sobre Nós',
+            footerContacts: 'Contactos',
+            footerFaq: 'Perguntas Frequentes',
+            footerServices: 'Serviços',
+            footerInstallation: 'Instalação',
+            footerMaintenance: 'Manutenção',
+            footerConsulting: 'Consultoria',
+            footerCertifications: 'Certificações',
+            footerNewsletter: 'Newsletter',
+            footerEmailPlaceholder: 'Seu email',
+            footerPrivacy: 'Política de Privacidade',
+            footerTerms: 'Termos de Serviço',
+            footerCopyright: '© 2025 GMSAVAC. Todos os direitos reservados.'
+        },
+        en: {
+            home: 'Home',
+            about: 'About',
+            services: 'Services',
+            products: 'Products',
+            projects: 'Projects',
+            cta: 'Request a Quote',
+            heroTitle: 'Precision Climate Control for Demanding Projects',
+            heroSubtitle: 'HVAC solutions combining energy efficiency, superior comfort and cutting-edge technology for industrial, commercial and residential spaces.',
+            heroBtn1: 'Contact Us',
+            heroBtn2: 'View Projects',
+            expertiseTitle: 'Our expertise by sector',
+            industrial: 'Industrial',
+            indChillers: 'Industrial Chillers',
+            indVent: 'Industrial Ventilation',
+            indExhaust: 'Exhaust Systems',
+            indAirQuality: 'Air Quality Control',
+            commercial: 'Commercial',
+            comVRF: 'VRF Systems',
+            comOffice: 'Office Air Conditioning',
+            comHotels: 'Hotels & Restaurants',
+            comRetail: 'Retail Spaces',
+            residential: 'Residential',
+            resAC: 'Residential Air Conditioning',
+            resMultiSplit: 'Multi-split Systems',
+            resMechVent: 'Mechanical Ventilation',
+            resCentralHeat: 'Central Heating',
+            whyTitle: 'Why GMSAVAC',
+            silentTech: 'Silent Technology',
+            silentDesc: 'Systems with up to 90% noise reduction',
+            energySaving: 'Energy Savings',
+            energyDesc: 'Consumption reduction up to 40%',
+            modernDesign: 'Modern Design',
+            modernDesc: 'Perfect integration with architecture',
+            smartMaint: 'Smart Maintenance',
+            smartDesc: '24/7 remote monitoring',
+            footerAbout: 'Excellence HVAC engineering solutions for industrial, commercial and residential projects.',
+            footerQuickLinks: 'Quick Links',
+            footerAboutUs: 'About Us',
+            footerContacts: 'Contacts',
+            footerFaq: 'FAQ',
+            footerServices: 'Services',
+            footerInstallation: 'Installation',
+            footerMaintenance: 'Maintenance',
+            footerConsulting: 'Consulting',
+            footerCertifications: 'Certifications',
+            footerNewsletter: 'Newsletter',
+            footerEmailPlaceholder: 'Your email',
+            footerPrivacy: 'Privacy Policy',
+            footerTerms: 'Terms of Service',
+            footerCopyright: '© 2025 GMSAVAC. All rights reserved.'
+        }
+    }
+}"
+@scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <!-- Header -->
+    <header :class="scrolled ? 'header-solid' : 'bg-transparent'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="GMSAVAC" class="h-12 w-auto" style="filter: brightness(0) invert(1);">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+                </div>
+
+                <!-- Language Toggle & CTA -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors" x-text="translations[currentLang].cta">
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-white text-2xl">
+                    <i class="fas" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenuOpen" x-transition class="lg:hidden mt-6 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].home"></a>
+                    <a href="sobre.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].about"></a>
+                    <a href="servicos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].services"></a>
+                    <a href="produtos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].products"></a>
+                    <a href="projetos.html" class="text-white hover:text-tech-blue transition-colors font-medium" x-text="translations[currentLang].projects"></a>
+
+                    <div class="flex items-center space-x-2 bg-white/10 rounded-lg px-3 py-2 w-fit">
+                        <button @click="currentLang = 'pt'" :class="currentLang === 'pt' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">PT</button>
+                        <span class="text-white/40">|</span>
+                        <button @click="currentLang = 'en'" :class="currentLang === 'en' ? 'text-tech-blue font-semibold' : 'text-white/70'" class="transition-colors px-2">EN</button>
+                    </div>
+
+                    <a href="contactos.html" class="btn-primary relative z-10 border-2 border-tech-blue text-white px-6 py-3 rounded-lg font-semibold hover:text-white transition-colors inline-block text-center" x-text="translations[currentLang].cta">
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center bg-brand-navy pt-20">
+            <div class="gradient-overlay absolute inset-0"></div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h1 class="font-display font-800 text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight" x-text="translations[currentLang].heroTitle">
+                    </h1>
+
+                    <p class="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed" x-text="translations[currentLang].heroSubtitle">
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+                        <a href="contactos.html" class="bg-tech-blue text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 transition-all transform hover:scale-105" x-text="translations[currentLang].heroBtn1">
+                        </a>
+                        <a href="projetos.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-brand-navy transition-all" x-text="translations[currentLang].heroBtn2">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-white text-3xl opacity-50"></i>
+            </div>
+        </section>
+
+        <!-- Expertise by Sector Section -->
+        <section class="py-24 bg-ice-white">
+            <div class="container mx-auto px-6">
+                <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-16" x-text="translations[currentLang].expertiseTitle">
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" x-data="{hoveredCard: null}">
+                    <!-- Industrial Card -->
+                    <div @mouseenter="hoveredCard = 'industrial'" @mouseleave="hoveredCard = null"
+                         class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer">
+                        <div class="h-64 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                            <i class="fas fa-industry text-tech-blue text-7xl"></i>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-display font-700 text-2xl text-brand-navy mb-4" x-text="translations[currentLang].industrial"></h3>
+                            <div x-show="hoveredCard === 'industrial'" x-transition class="space-y-3">
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].indChillers"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].indVent"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].indExhaust"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].indAirQuality"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Commercial Card -->
+                    <div @mouseenter="hoveredCard = 'commercial'" @mouseleave="hoveredCard = null"
+                         class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer">
+                        <div class="h-64 bg-gradient-to-br from-blue-800 to-blue-900 flex items-center justify-center">
+                            <i class="fas fa-building text-tech-blue text-7xl"></i>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-display font-700 text-2xl text-brand-navy mb-4" x-text="translations[currentLang].commercial"></h3>
+                            <div x-show="hoveredCard === 'commercial'" x-transition class="space-y-3">
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].comVRF"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].comOffice"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].comHotels"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].comRetail"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Residential Card -->
+                    <div @mouseenter="hoveredCard = 'residential'" @mouseleave="hoveredCard = null"
+                         class="card-hover bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer">
+                        <div class="h-64 bg-gradient-to-br from-teal-800 to-teal-900 flex items-center justify-center">
+                            <i class="fas fa-home text-tech-blue text-7xl"></i>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-display font-700 text-2xl text-brand-navy mb-4" x-text="translations[currentLang].residential"></h3>
+                            <div x-show="hoveredCard === 'residential'" x-transition class="space-y-3">
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].resAC"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].resMultiSplit"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].resMechVent"></span>
+                                </div>
+                                <div class="flex items-center gap-2 text-engineering-grey">
+                                    <i class="fas fa-check-circle text-tech-blue"></i>
+                                    <span x-text="translations[currentLang].resCentralHeat"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why GMSAVAC Section -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="font-display font-800 text-4xl md:text-5xl text-center text-brand-navy mb-16" x-text="translations[currentLang].whyTitle">
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                    <!-- Silent Technology -->
+                    <div class="text-center">
+                        <div class="inline-block p-6 bg-ice-white rounded-2xl mb-6">
+                            <i class="fas fa-volume-mute feature-icon text-tech-blue text-5xl"></i>
+                        </div>
+                        <h3 class="font-display font-700 text-xl text-brand-navy mb-3" x-text="translations[currentLang].silentTech"></h3>
+                        <p class="text-engineering-grey" x-text="translations[currentLang].silentDesc"></p>
+                    </div>
+
+                    <!-- Energy Savings -->
+                    <div class="text-center">
+                        <div class="inline-block p-6 bg-ice-white rounded-2xl mb-6">
+                            <i class="fas fa-leaf feature-icon text-tech-blue text-5xl"></i>
+                        </div>
+                        <h3 class="font-display font-700 text-xl text-brand-navy mb-3" x-text="translations[currentLang].energySaving"></h3>
+                        <p class="text-engineering-grey" x-text="translations[currentLang].energyDesc"></p>
+                    </div>
+
+                    <!-- Modern Design -->
+                    <div class="text-center">
+                        <div class="inline-block p-6 bg-ice-white rounded-2xl mb-6">
+                            <i class="fas fa-drafting-compass feature-icon text-tech-blue text-5xl"></i>
+                        </div>
+                        <h3 class="font-display font-700 text-xl text-brand-navy mb-3" x-text="translations[currentLang].modernDesign"></h3>
+                        <p class="text-engineering-grey" x-text="translations[currentLang].modernDesc"></p>
+                    </div>
+
+                    <!-- Smart Maintenance -->
+                    <div class="text-center">
+                        <div class="inline-block p-6 bg-ice-white rounded-2xl mb-6">
+                            <i class="fas fa-microchip feature-icon text-tech-blue text-5xl"></i>
+                        </div>
+                        <h3 class="font-display font-700 text-xl text-brand-navy mb-3" x-text="translations[currentLang].smartMaint"></h3>
+                        <p class="text-engineering-grey" x-text="translations[currentLang].smartDesc"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <img src="logo.png" alt="GMSAVAC" class="h-8 w-auto mb-6" style="filter: brightness(0) invert(1);">
+                    <p class="text-gray-400 mb-4 leading-relaxed" x-text="translations[currentLang].footerAbout">
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-tech-blue transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerQuickLinks"></h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].home"></a></li>
+                        <li><a href="sobre.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerAboutUs"></a></li>
+                        <li><a href="projetos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].projects"></a></li>
+                        <li><a href="contactos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerContacts"></a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerFaq"></a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerServices"></h4>
+                    <ul class="space-y-3">
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerInstallation"></a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerMaintenance"></a></li>
+                        <li><a href="servicos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerConsulting"></a></li>
+                        <li><a href="produtos.html" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].products"></a></li>
+                    </ul>
+                </div>
+
+                <!-- Certifications & Newsletter -->
+                <div>
+                    <h4 class="font-display font-700 text-lg mb-6" x-text="translations[currentLang].footerCertifications"></h4>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ISO 9001</div>
+                        <div class="bg-white/10 px-4 py-2 rounded text-sm">ADENE</div>
+                    </div>
+                    <h4 class="font-display font-700 text-lg mb-4" x-text="translations[currentLang].footerNewsletter"></h4>
+                    <form class="flex">
+                        <input type="email" :placeholder="translations[currentLang].footerEmailPlaceholder" class="flex-1 px-4 py-2 rounded-l-lg bg-white/10 border border-white/20 focus:outline-none focus:border-tech-blue">
+                        <button type="submit" class="bg-tech-blue px-6 py-2 rounded-r-lg hover:bg-blue-600 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm" x-text="translations[currentLang].footerCopyright">
+                </p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerPrivacy"></a>
+                    <a href="#" class="text-gray-400 hover:text-tech-blue transition-colors" x-text="translations[currentLang].footerTerms"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

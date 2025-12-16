@@ -1,0 +1,19 @@
+# TAREFA - FASE 2 (HOMEPAGE)
+Com base no layout anterior, preenche a tag <main> com o conteúdo da Homepage.
+
+1. **Hero Section (Cinemática):**
+   - Fundo escuro com overlay gradiente subtil.
+   - Título H1: "Climatização de Precisão para Projetos Exigentes".
+   - Subtítulo focado em Eficiência Energética e Conforto.
+   - 3 "Trust Badges" pequenos abaixo dos botões (ex: "Certificação ISO", "+500 Obras", "Suporte 24/7").
+
+2. **Secção de Segmentos (Cards Interativos):**
+   - Título: "A nossa expertise por setor".
+   - 3 Cards Grandes (Industrial, Comercial, Residencial).
+   - Ao passar o rato (hover), o card expande e mostra uma lista de serviços (ex: Chiller, VRF, Ventilação).
+
+3. **Secção "Porquê GMSAVAC":**
+   - Layout Grid 2x2.
+   - 4 Ícones minimalistas com texto curto sobre: Tecnologia Silenciosa, Poupança Energética, Design Moderno, Manutenção Inteligente.
+
+Gera o código HTML destas secções integradas com o Tailwind do passo anterior.

@@ -1,0 +1,12 @@
+# TAREFA - FASE 8 (CONTACTOS AVANÇADOS)
+Cria a página `contactos.html`.
+
+1. **Formulário Condicional:**
+   - Dropdown inicial: "Qual o motivo?" (Orçamento, Manutenção, Dúvida).
+   - Se escolher "Manutenção", aparece um campo extra para "Urgência".
+   - Se escolher "Orçamento", aparece campo para "Tipo de Edifício".
+   - Estilo dos inputs: Moderno, sem bordas pesadas, apenas uma linha inferior que muda de cor (Material Design style) ou caixas com fundo cinza claro.
+
+2. **Info e Mapa:**
+   - Layout 50/50. Mapa (placeholder iframe) à direita.
+   - Lista de contactos com ícones grandes e legíveis à esquerda.

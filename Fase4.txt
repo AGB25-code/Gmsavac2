@@ -1,0 +1,14 @@
+# TAREFA - FASE 4 (SIMULADOR DE BTU/CUSTO)
+Cria um componente isolado altamente interativo (Widget).
+
+1. **Calculadora de Carga Térmica Simplificada:**
+   - Usa JavaScript (Alpine.js ou Vanilla) para a lógica.
+   - Inputs visuais (Sliders/Range): Área da sala (m²), Número de Pessoas, Exposição Solar (Baixa/Média/Alta).
+   - Lógica aproximada: (m² * 600) + (pessoas * 600) + (fator solar).
+
+2. **Visualização:**
+   - Mostra o resultado em tempo real num mostrador digital bonito.
+   - Com base no resultado, recomenda um produto (ex: "Ideal: Ar Condicionado Mono-split 12.000 BTU").
+
+3. **Design:**
+   - Estilo "Dark Mode" ou "Glassmorphism" para parecer um painel de controlo de engenharia.
